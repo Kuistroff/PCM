@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Process Com · Profil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:   #f4efe6;
+  --cream2:  #ede6d8;
+  --ink:     #1c1814;
+  --ink2:    #3d3428;
+  --muted:   #9a8f7e;
+  --rule:    #d4c9b4;
+  --gold:    #b8912a;
+  --gold2:   #d4a843;
+  --PE:  #4a6fa5; --PE-l: #e8eef7;
+  --EM:  #5a8a4a; --EM-l: #eaf3e7;
+  --TR:  #c07030; --TR-l: #faf0e6;
+  --RE:  #c0402a; --RE-l: #faeae7;
+  --PR:  #7a3d8a; --PR-l: #f2eaf5;
+  --RV:  #2a8090; --RV-l: #e5f3f5;
+}
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── TEXTURE ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+.shell {
+  position: relative; z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  text-align: center;
+  padding: 48px 0 32px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 40px;
+}
+
+.masthead-label {
+  font-size: 10px;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.masthead h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 7vw, 52px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.masthead h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.masthead-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .05em;
+}
+
+/* ── PROGRESS ── */
+.progress-section {
+  margin-bottom: 32px;
+  animation: fadeUp .5s ease both;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 3px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── QUESTION CARD ── */
+.card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+  border-radius: 2px;
+  padding: 32px 28px 28px;
+  margin-bottom: 20px;
+  animation: fadeUp .4s ease both;
+  box-shadow: 0 2px 20px rgba(28,24,20,.06);
+}
+
+.card-eyebrow {
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(17px, 4vw, 22px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.card-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  font-style: italic;
+  line-height: 1.5;
+  padding-left: 2px;
+  border-left: 2px solid var(--rule);
+  padding-left: 10px;
+}
+
+/* ── CHOICES ── */
+.choices { display: flex; flex-direction: column; gap: 8px; }
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all .18s ease;
+  background: var(--cream);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.choice:hover   { border-color: var(--ink2); background: var(--cream2); }
+.choice.selected { border-color: var(--ink); background: var(--ink); }
+.choice.selected .choice-text { color: #fff; }
+
+.choice-box {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--rule);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  transition: all .18s ease;
+  background: #fff;
+}
+
+.choice.selected .choice-box {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+  font-weight: 700;
+}
+
+.choice-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink2);
+  transition: color .18s ease;
+}
+
+/* ── NAV ── */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border-radius: 2px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--muted);
+}
+.btn-ghost:hover { border-color: var(--muted); color: var(--ink); }
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.btn-primary:hover { background: var(--ink2); }
+.btn-primary:disabled { opacity: .3; cursor: not-allowed; }
+
+.btn-reset {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  padding: 8px 12px;
+}
+.btn-reset:hover { color: var(--RE); }
+
+/* ── START SCREEN ── */
+#screen-start { animation: fadeUp .6s ease both; }
+
+.start-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--gold);
+  border-radius: 2px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 2px 20px rgba(28,24,20,.06);
+}
+
+.start-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.start-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto 20px;
+}
+
+.chips {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  justify-content: center;
+  margin: 20px 0 28px;
+}
+
+.chip {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1.5px solid;
+}
+
+.name-field {
+  display: block;
+  width: 100%; max-width: 300px;
+  margin: 0 auto 28px;
+  padding: 12px 16px;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  text-align: center;
+  transition: border-color .18s;
+}
+.name-field:focus { outline: none; border-color: var(--ink); }
+.name-field::placeholder { color: var(--muted); }
+
+/* ── RESULTS ── */
+#screen-results { animation: fadeUp .5s ease both; }
+
+.res-header {
+  text-align: center;
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+.res-header .eyebrow {
+  font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+}
+
+.res-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 6vw, 40px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.dominant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 18px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  border: 1.5px solid;
+}
+
+/* ── IMMEUBLE ── */
+.immeuble-section {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 20px rgba(28,24,20,.06);
+}
+
+.section-title {
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.immeuble {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.etage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: all .3s ease;
+  animation: slideIn .5s ease both;
+}
+
+.etage-rank {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  width: 24px;
+  text-align: center;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.etage-name {
+  font-size: 13px;
+  font-weight: 700;
+  width: 106px;
+  flex-shrink: 0;
+}
+
+.etage-bar-wrap {
+  flex: 1;
+  height: 5px;
+  background: var(--cream2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.etage-bar {
+  height: 100%;
+  border-radius: 3px;
+  width: 0;
+  transition: width 1.1s cubic-bezier(.4,0,.2,1);
+}
+
+.etage-pct {
+  font-size: 12px;
+  font-weight: 700;
+  width: 38px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── INTERPRETATION ── */
+.interp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.interp-row {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--rule);
+  border-radius: 2px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 8px rgba(28,24,20,.04);
+}
+
+.interp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.interp-q-num {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 2px 7px;
+  border-radius: 1px;
+}
+
+.interp-theme {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+}
+
+.interp-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-style: italic;
+  text-align: right;
+}
+
+.interp-badges {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin-bottom: 5px;
+}
+
+.interp-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1.5px solid;
+  letter-spacing: .03em;
+}
+
+.interp-detail {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* ── PROFIL CARDS ── */
+.profil-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 480px) { .profil-duo { grid-template-columns: 1fr; } }
+
+.profil-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 4px solid;
+  border-radius: 2px;
+  padding: 20px 18px;
+  box-shadow: 0 2px 12px rgba(28,24,20,.05);
+}
+
+.profil-card-rank {
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.profil-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.profil-info { margin-bottom: 10px; }
+
+.profil-info-label {
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.profil-info-val {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+/* ── ACTIONS ── */
+.res-actions {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .05em;
+  line-height: 1.7;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-label">Process Communication Model®</div>
+    <h1>Identifier son <em>Profil</em></h1>
+    <div class="masthead-sub">6 questions · Analyse complète · Résultats détaillés</div>
+  </header>
+
+  <!-- ── ÉCRAN DÉMARRAGE ── -->
+  <div id="screen-start">
+    <div class="start-card">
+      <h2>Bienvenue</h2>
+      <p>Ce questionnaire identifie votre profil parmi les 6 types du Process Communication Model. Répondez spontanément — il n'y a pas de bonne réponse.</p>
+      <div class="chips" id="chips"></div>
+      <input class="name-field" id="input-nom" type="text" placeholder="Votre prénom (optionnel)" maxlength="40">
+      <button class="btn btn-primary" onclick="startQuiz()">Commencer →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉCRAN QUIZ ── -->
+  <div id="screen-quiz" class="hidden">
+    <div class="progress-section">
+      <div class="progress-top">
+        <span id="prog-label">Question 1 / 6</span>
+        <span id="prog-pct">0 %</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="card" id="q-card">
+      <div class="card-eyebrow" id="q-eyebrow">Thème</div>
+      <h2 id="q-text">Question</h2>
+      <div class="card-hint" id="q-hint">Indice</div>
+      <div class="choices" id="q-choices"></div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="btn-prev" onclick="prevQ()">← Retour</button>
+      <button class="btn btn-reset" onclick="resetQuiz()">Recommencer</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉCRAN RÉSULTATS ── -->
+  <div id="screen-results" class="hidden">
+
+    <div class="res-header">
+      <div class="eyebrow">Analyse complète</div>
+      <h2 id="res-nom">—</h2>
+      <div id="res-badge"></div>
+    </div>
+
+    <!-- Immeuble -->
+    <div class="immeuble-section">
+      <div class="section-title">Votre immeuble de personnalité</div>
+      <div class="immeuble" id="immeuble"></div>
+    </div>
+
+    <!-- Interprétation par question -->
+    <div class="immeuble-section">
+      <div class="section-title">Lecture par question — clé PCM</div>
+      <div class="interp-grid" id="interp-grid"></div>
+    </div>
+
+    <!-- Cartes profil dominant + secondaire -->
+    <div class="profil-duo" id="profil-duo"></div>
+
+    <!-- Actions -->
+    <div class="res-actions">
+      <button class="btn btn-ghost" onclick="exportJSON()">↓ Exporter JSON</button>
+      <button class="btn btn-ghost" onclick="window.print()">⎙ Imprimer</button>
+      <button class="btn btn-primary" onclick="resetQuiz()">↺ Refaire le test</button>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    D'après les travaux de Taibi Kahler · Process Communication Model®<br>
+    Questionnaire à usage d'orientation — non prescriptif
+  </footer>
+
+</div><!-- /shell -->
+
+<script>
+// ────────────────────────────────────────────────────────
+//  DATA
+// ────────────────────────────────────────────────────────
+
+const PROFILS = {
+  PE: { nom:"Persévérant", c:"#4a6fa5", l:"#e8eef7" },
+  EM: { nom:"Empathique",  c:"#5a8a4a", l:"#eaf3e7" },
+  TR: { nom:"Analyseur",   c:"#c07030", l:"#faf0e6" },
+  RE: { nom:"Énergiseur",  c:"#c0402a", l:"#faeae7" },
+  PR: { nom:"Promoteur",   c:"#7a3d8a", l:"#f2eaf5" },
+  RV: { nom:"Imagineur",   c:"#2a8090", l:"#e5f3f5" },
+};
+
+const DESCRIPTIONS = {
+  PE: { titre:"Persévérant", force:"Loyal, engagé, éthique, ténace, observateur", besoin:"Reconnaissance de ses opinions et de ses convictions", stress:"Sur-contrôle, dogmatisme, critique excessive de l'autre", canal:"Requestif — cherche les opinions et les valeurs de l'autre", conseil:"Respectez ses convictions. Demandez son avis. Montrez que vous partagez ses valeurs." },
+  EM: { titre:"Empathique",  force:"Chaleureux, à l'écoute, empathique, créatif, intuitif", besoin:"Reconnaissance de sa personne, être aimé(e) et apprécié(e)", stress:"S'oublie, dépendance à l'approbation, erreurs 'stupides', effondrement", canal:"Nourricier — s'occupe des autres, cherche l'harmonie relationnelle", conseil:"Créez un lien personnel avant de parler business. Soyez chaleureux et sincère." },
+  TR: { titre:"Analyseur",   force:"Organisé, méthodique, fiable, précis, responsable", besoin:"Reconnaissance de son travail et de sa contribution concrète", stress:"Sur-travail, perfectionnisme paralysant, culpabilité, ne délègue pas", canal:"Requestif/Directif — orienté tâche, efficacité et résultats mesurables", conseil:"Soyez factuel, concret, allez droit au but. Respectez ses délais et engagements." },
+  RE: { titre:"Énergiseur",  force:"Créatif, spontané, drôle, enthousiaste, adaptable", besoin:"Contact ludique, excitation, stimulation et liberté créative", stress:"Blaming, résistance passive, critique systématique, immobilisme", canal:"Emotif — réactions spontanées, humour, jeu, interaction vive", conseil:"Soyez ludique et énergique. Impliquez-le par la créativité et l'enthousiasme." },
+  PR: { titre:"Promoteur",   force:"Charismatique, adaptable, décisif, ambitieux, performant", besoin:"Défi, risque, pouvoir d'action et résultats immédiats", stress:"Manipulation, prise de risque excessive, mépris ou ignorance des autres", canal:"Directif — direct, affirmatif, court, orienté résultat et défi", conseil:"Soyez bref et percutant. Mettez en avant les enjeux et le défi." },
+  RV: { titre:"Imagineur",   force:"Imaginatif, calme, indépendant, perspicace, profond", besoin:"Solitude, espace, calme intérieur et temps de réflexion", stress:"Passivité, retrait, absence mentale, procrastination", canal:"Requestif indirect — réfléchi, doit être sollicité explicitement pour agir", conseil:"Donnez des consignes directes et claires. Laissez-lui du temps. Invitez-le explicitement." },
+};
+
+const INTERPRETATION = {
+  q1:{ label:"Base de personnalité",          detail:"Les forces reconnues par l'entourage révèlent le type le plus ancré et le plus visible — la BASE." },
+  q2:{ label:"5e / 6e étage probable",        detail:"Les difficultés de communication révèlent les étages hauts de l'immeuble, là où les besoins sont peu nourris." },
+  q3:{ label:"Phase actuelle",                detail:"L'environnement motivant reflète la PHASE — le type dont les besoins psychologiques sont prioritaires aujourd'hui." },
+  q4:{ label:"Mécommunication 1er degré",     detail:"La réaction sous pression légère indique le processus de mécommunication de la phase actuelle." },
+  q5:{ label:"Mécommunication 2e degré",      detail:"La réaction sous stress intense renvoie au mécanisme d'échec du 2e degré, ancré dans la base." },
+  q6:{ label:"Étage au-dessus de la phase",   detail:"La qualité idéale à développer pointe vers l'étage immédiatement au-dessus de la phase." },
+};
+
+const QUESTIONS_BASE = [
+  { id:1, theme:"Forces reconnues par l'entourage", interpretation:"q1",
+    question:"Quels sont les trois principaux points forts que votre entourage professionnel et personnel vous attribue le plus souvent ?",
+    hint:"Pensez à ce que vos collègues, amis et proches disent spontanément de vous.",
+    choix:[
+      { texte:"Fidélité à mes convictions, sens de l'éthique, ténacité et engagement", profil:"PE" },
+      { texte:"Bienveillance, écoute, disponibilité et chaleur humaine", profil:"EM" },
+      { texte:"Organisation, méthode, fiabilité et rigueur", profil:"TR" },
+      { texte:"Créativité, spontanéité, humour et capacité à mettre de l'ambiance", profil:"RE" },
+      { texte:"Courage, débrouillardise et capacité à agir vite dans l'action", profil:"PR" },
+      { texte:"Réflexion, recul, profondeur et capacité de concentration", profil:"RV" },
+    ]
+  },
+  { id:2, theme:"Difficultés de communication", interpretation:"q2",
+    question:"Avec quel(s) type(s) de personnes avez-vous le plus de difficulté à communiquer ?",
+    hint:"Ces difficultés révèlent vos étages hauts — ceux dont les besoins sont peu nourris.",
+    choix:[
+      { texte:"Les gens trop rigides dans leurs opinions, moralisateurs ou dogmatiques", profil:"PE" },
+      { texte:"Les gens trop émotifs, qui se vexent pour rien ou cherchent l'approbation en permanence", profil:"EM" },
+      { texte:"Les perfectionnistes qui n'en finissent jamais et croulent sous le travail", profil:"TR" },
+      { texte:"Les rebelles, les baratiners, les agitateurs qui ne tiennent pas leurs engagements", profil:"RE" },
+      { texte:"Les manipulateurs, les opportunistes sans scrupules qui jouent sur les gens", profil:"PR" },
+      { texte:"Les personnes passives, absentes, qui n'expriment pas leurs besoins", profil:"RV" },
+    ]
+  },
+  { id:3, theme:"Environnement idéal de motivation", interpretation:"q3",
+    question:"Dans quel type d'environnement vous sentez-vous le plus à l'aise et le plus motivé(e) ?",
+    hint:"Cet environnement reflète votre PHASE actuelle — le type dont les besoins sont prioritaires aujourd'hui.",
+    choix:[
+      { texte:"Un cadre structuré avec des règles claires, où mes convictions sont respectées", profil:"PE" },
+      { texte:"Un environnement chaleureux et harmonieux, avec des relations humaines authentiques", profil:"EM" },
+      { texte:"Un environnement organisé et productif, centré sur les résultats et les objectifs", profil:"TR" },
+      { texte:"Un contexte varié, stimulant et créatif, avec liberté et bonne humeur", profil:"RE" },
+      { texte:"Un milieu compétitif, à fort enjeu, où je peux agir librement et relever des défis", profil:"PR" },
+      { texte:"Un espace calme et peu stimulant, offrant solitude et liberté intérieure", profil:"RV" },
+    ]
+  },
+  { id:4, theme:"Réaction sous pression — 1er degré", interpretation:"q4",
+    question:"Qu'est-ce qui crée de la pression chez vous, et comment se manifeste-t-elle concrètement ?",
+    hint:"Ces réactions sous pression légère indiquent votre processus de mécommunication lié à la phase actuelle.",
+    choix:[
+      { texte:"Je deviens de plus en plus critique envers les autres — je leur reproche leurs manques d'éthique ou de rigueur", profil:"PE" },
+      { texte:"Je m'oublie, cherche l'approbation de tout le monde ou je me mets à pleurer", profil:"EM" },
+      { texte:"Je ne peux pas travailler avec des gens déloyaux qui ne tiennent pas leurs engagements", profil:"TR" },
+      { texte:"Je supporte mal la routine ou les contraintes — je me sens étouffé(e) et démotivé(e)", profil:"RE" },
+      { texte:"Je ne supporte pas qu'on me mente ou ne tienne pas ses engagements — je perds confiance", profil:"PR" },
+      { texte:"Je me replie sur moi-même, attends en silence sans rien exprimer ni demander", profil:"RV" },
+    ]
+  },
+  { id:5, theme:"Réaction sous stress intense — 2e degré", interpretation:"q5",
+    question:"Quand la pression et le stress sont très intenses, avez-vous une autre réaction, plus profonde ?",
+    hint:"Ces réactions de stress profond pointent vers le mécanisme d'échec du 2e degré, souvent ancré dans la base.",
+    choix:[
+      { texte:"Je deviens insupportable dans mes croyances, attaque les convictions des autres et ne tolère plus aucun compromis", profil:"PE" },
+      { texte:"Je craque, je m'effondre moralement, me sens nul(le) — honte et culpabilité profonde", profil:"EM" },
+      { texte:"Je n'en fais jamais assez, me culpabilise en permanence et travaille jusqu'à l'épuisement total", profil:"TR" },
+      { texte:"Je blame tout le monde, me plains sans agir, résiste passivement à tout changement", profil:"RE" },
+      { texte:"Je prends des risques excessifs, ignore les autres et leur ressenti, je manipule", profil:"PR" },
+      { texte:"Je disparais complètement, suis absent(e) mentalement et ne réagis plus à rien", profil:"RV" },
+    ]
+  },
+  { id:6, theme:"Qualité idéale à développer", interpretation:"q6",
+    question:"Dans votre idéal, quelle est la nouvelle qualité que vous souhaiteriez développer prochainement dans votre vie ?",
+    hint:"Cette aspiration pointe vers l'étage juste au-dessus de votre phase — le prochain besoin à nourrir.",
+    choix:[
+      { texte:"Davantage d'engagement éthique, de conviction et de capacité à défendre mes valeurs", profil:"PE" },
+      { texte:"Plus d'ouverture aux autres, d'empathie et de chaleur humaine dans mes relations", profil:"EM" },
+      { texte:"Plus de rigueur, de méthode et d'organisation dans ma pensée et mes actions", profil:"TR" },
+      { texte:"Plus de spontanéité, de légèreté, de créativité et de capacité à m'amuser", profil:"RE" },
+      { texte:"Plus d'audace, d'ambition et de capacité à aller de l'avant et prendre des risques", profil:"PR" },
+      { texte:"Plus de recul, de calme intérieur, d'espace de réflexion et de vision à long terme", profil:"RV" },
+    ]
+  },
+];
+
+// ────────────────────────────────────────────────────────
+//  ÉTAT
+// ────────────────────────────────────────────────────────
+
+let QUESTIONS = [];   // avec choix mélangés
+let state = { cur: 0, rep: {}, nom: "" };
+
+// ────────────────────────────────────────────────────────
+//  INIT
+// ────────────────────────────────────────────────────────
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuestions() {
+  QUESTIONS = QUESTIONS_BASE.map(q => ({
+    ...q,
+    choix: shuffle(q.choix)   // ordre aléatoire des réponses
+  }));
+}
+
+function initChips() {
+  document.getElementById("chips").innerHTML =
+    Object.entries(PROFILS).map(([k,v]) =>
+      `<span class="chip" style="color:${v.c};border-color:${v.c};background:${v.l}">${v.nom}</span>`
+    ).join("");
+}
+
+// ────────────────────────────────────────────────────────
+//  QUIZ
+// ────────────────────────────────────────────────────────
+
+function startQuiz() {
+  state.nom = document.getElementById("input-nom").value.trim() || "Anonyme";
+  state.cur = 0;
+  state.rep = {};
+  buildQuestions();
+  show("screen-quiz");
+  renderQ();
+}
+
+function renderQ() {
+  const q   = QUESTIONS[state.cur];
+  const sel = state.rep[`q${q.id}`] || [];
+  const pct = Math.round(state.cur / QUESTIONS.length * 100);
+
+  document.getElementById("prog-label").textContent = `Question ${state.cur + 1} / ${QUESTIONS.length}`;
+  document.getElementById("prog-pct").textContent   = `${pct} %`;
+  document.getElementById("prog-fill").style.width  = `${pct}%`;
+  document.getElementById("q-eyebrow").textContent  = q.theme;
+  document.getElementById("q-text").textContent     = q.question;
+  document.getElementById("q-hint").textContent     = q.hint;
+  document.getElementById("btn-prev").style.visibility = state.cur === 0 ? "hidden" : "visible";
+
+  document.getElementById("q-choices").innerHTML = q.choix.map(c => {
+    const on = sel.includes(c.profil);
+    return `<div class="choice ${on?'selected':''}" onclick="toggle('${c.profil}')">
+      <div class="choice-box">${on?'✓':''}</div>
+      <div class="choice-text">${c.texte}</div>
+    </div>`;
+  }).join("");
+
+  const isLast = state.cur === QUESTIONS.length - 1;
+  const btnNext = document.getElementById("btn-next");
+  btnNext.disabled = sel.length === 0;
+  btnNext.textContent = isLast ? "Voir mes résultats →" : "Suivant →";
+
+  // Anime la card
+  const card = document.getElementById("q-card");
+  card.style.animation = "none"; card.offsetHeight;
+  card.style.animation = "fadeUp .35s ease both";
+}
+
+function toggle(profil) {
+  const key = `q${QUESTIONS[state.cur].id}`;
+  if (!state.rep[key]) state.rep[key] = [];
+  const arr = state.rep[key];
+  const i   = arr.indexOf(profil);
+  if (i >= 0) arr.splice(i, 1); else arr.push(profil);
+  renderQ();
+}
+
+function nextQ() {
+  if (state.cur < QUESTIONS.length - 1) { state.cur++; renderQ(); }
+  else showResults();
+}
+
+function prevQ() {
+  if (state.cur > 0) { state.cur--; renderQ(); }
+}
+
+// ────────────────────────────────────────────────────────
+//  ANALYSE
+// ────────────────────────────────────────────────────────
+
+function analyser() {
+  const scores = {}; Object.keys(PROFILS).forEach(p => scores[p] = 0);
+  let total = 0;
+  QUESTIONS.forEach(q => {
+    (state.rep[`q${q.id}`] || []).forEach(p => { scores[p] += 2; total += 2; });
+  });
+  const rank = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const pcts = {}; rank.forEach(([p,s]) => pcts[p] = total ? +(s/total*100).toFixed(1) : 0);
+  return { scores, pcts, rank, dominant:rank[0][0], secondaire:rank[1][0], total };
+}
+
+// ────────────────────────────────────────────────────────
+//  RÉSULTATS
+// ────────────────────────────────────────────────────────
+
+function showResults() {
+  document.getElementById("prog-fill").style.width = "100%";
+  document.getElementById("prog-pct").textContent  = "100 %";
+
+  const r   = analyser();
+  const dom = PROFILS[r.dominant];
+  const sec = PROFILS[r.secondaire];
+
+  // En-tête
+  document.getElementById("res-nom").textContent = state.nom;
+  document.getElementById("res-badge").innerHTML =
+    `<div class="dominant-badge" style="color:${dom.c};border-color:${dom.c};background:${dom.l}">
+       🏆 Profil dominant · ${dom.nom}
+     </div>`;
+
+  // Immeuble (barres animées)
+  document.getElementById("immeuble").innerHTML = r.rank.map(([p,s], i) => {
+    const pr = PROFILS[p];
+    return `<div class="etage" style="background:${pr.l};border-color:${pr.c}22;animation-delay:${i*80}ms">
+      <div class="etage-rank">${i+1}</div>
+      <div class="etage-name" style="color:${pr.c}">${pr.nom}</div>
+      <div class="etage-bar-wrap">
+        <div class="etage-bar" id="bar-${p}" style="background:${pr.c}"></div>
+      </div>
+      <div class="etage-pct" style="color:${pr.c}">${r.pcts[p]} %</div>
+    </div>`;
+  }).join("");
+
+  requestAnimationFrame(() => {
+    r.rank.forEach(([p], i) => {
+      setTimeout(() => {
+        const el = document.getElementById(`bar-${p}`);
+        if (el) el.style.width = r.pcts[p] + "%";
+      }, 120 + i * 80);
+    });
+  });
+
+  // Interprétation par question
+  document.getElementById("interp-grid").innerHTML = QUESTIONS.map(q => {
+    const sel   = state.rep[`q${q.id}`] || [];
+    const interp = INTERPRETATION[`q${q.id}`];
+    const badges = sel.map(p =>
+      `<span class="interp-badge" style="color:${PROFILS[p].c};border-color:${PROFILS[p].c};background:${PROFILS[p].l}">${PROFILS[p].nom}</span>`
+    ).join("") || `<span style="color:var(--muted);font-size:12px">—</span>`;
+    const lc = sel.length > 0 ? PROFILS[sel[0]].c : "var(--rule)";
+    return `<div class="interp-row" style="border-left-color:${lc}">
+      <div class="interp-top">
+        <span class="interp-q-num">Q${q.id}</span>
+        <span class="interp-theme">${q.theme}</span>
+        <span class="interp-label">${interp.label}</span>
+      </div>
+      <div class="interp-badges">${badges}</div>
+      <div class="interp-detail">${interp.detail}</div>
+    </div>`;
+  }).join("");
+
+  // Cartes dominant + secondaire
+  document.getElementById("profil-duo").innerHTML = [r.dominant, r.secondaire].map((p, i) => {
+    const d = DESCRIPTIONS[p]; const pr = PROFILS[p];
+    return `<div class="profil-card" style="border-top-color:${pr.c}">
+      <div class="profil-card-rank">${i===0?'🏆 Profil dominant':'🥈 Profil secondaire'}</div>
+      <div class="profil-card-name" style="color:${pr.c}">${d.titre}</div>
+      <div class="profil-info"><div class="profil-info-label">Forces</div><div class="profil-info-val">${d.force}</div></div>
+      <div class="profil-info"><div class="profil-info-label">Besoin psychologique</div><div class="profil-info-val">${d.besoin}</div></div>
+      <div class="profil-info"><div class="profil-info-label">Sous stress</div><div class="profil-info-val">${d.stress}</div></div>
+      <div class="profil-info"><div class="profil-info-label">Canal de comm.</div><div class="profil-info-val">${d.canal}</div></div>
+      <div class="profil-info"><div class="profil-info-label">Pour bien communiquer</div><div class="profil-info-val">${d.conseil}</div></div>
+    </div>`;
+  }).join("");
+
+  show("screen-results");
+}
+
+// ────────────────────────────────────────────────────────
+//  EXPORT & UTILS
+// ────────────────────────────────────────────────────────
+
+function exportJSON() {
+  const r    = analyser();
+  const data = {
+    nom: state.nom,
+    date: new Date().toISOString(),
+    profil_dominant:   r.dominant,
+    profil_secondaire: r.secondaire,
+    scores:    r.scores,
+    pcts:      r.pcts,
+    classement: r.rank.map(([p,s]) => ({ profil:PROFILS[p].nom, code:p, score:s, pct:r.pcts[p] })),
+  };
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),
+    download: `pcm_${state.nom.replace(/\s+/,"_")}_${new Date().toISOString().slice(0,10)}.json`
+  });
+  a.click();
+}
+
+function show(id) {
+  ["screen-start","screen-quiz","screen-results"].forEach(s =>
+    document.getElementById(s).classList.toggle("hidden", s !== id)
+  );
+}
+
+function resetQuiz() {
+  state = { cur:0, rep:{}, nom:"" };
+  document.getElementById("input-nom").value = "";
+  show("screen-start");
+}
+
+// Démarrage
+initChips();
+</script>
+</body>
+</html>
