@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Com – Identification de Profil</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg:      #0f0e0c;
+  --surface: #181714;
+  --card:    #1f1d1a;
+  --border:  #2e2b26;
+  --text:    #e8e0d4;
+  --muted:   #7a7368;
+  --gold:    #c9a84c;
+  --gold2:   #e8c96a;
+  --PE: #5b8fc9; --PE-bg: rgba(91,143,201,0.12);
+  --EM: #7ab870; --EM-bg: rgba(122,184,112,0.12);
+  --TR: #d4883a; --TR-bg: rgba(212,136,58,0.12);
+  --RE: #c95a3a; --RE-bg: rgba(201,90,58,0.12);
+  --PR: #9a5aab; --PR-bg: rgba(154,90,171,0.12);
+  --RV: #5aabb8; --RV-bg: rgba(90,171,184,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: 0.6;
+}
+
+/* ── LAYOUT ── */
+.shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* ── HEADER ── */
+.brand {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.7s ease both;
+}
+
+.brand-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.brand h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  color: #fff;
+}
+
+.brand h1 em {
+  color: var(--gold2);
+  font-style: italic;
+}
+
+.brand p {
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+/* ── CARD (question) ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+.card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+
+.card-hint {
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── CHOICES ── */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--surface);
+  user-select: none;
+}
+
+.choice:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+
+.choice.selected {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.1);
+}
+
+.choice-check {
+  width: 16px; height: 16px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s ease;
+  font-size: 10px;
+}
+
+.choice.selected .choice-check {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+
+.choice-text {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.choice.selected .choice-text {
+  color: #fff;
+}
+
+/* ── NAVIGATION ── */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #000;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: var(--gold2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: #c95a3a44;
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.btn-danger:hover {
+  border-color: var(--RE);
+  color: var(--RE);
+}
+
+/* ── START SCREEN ── */
+#screen-start .intro-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.intro-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.8rem;
+}
+
+.intro-card p {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+.profils-chips {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.chip {
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.name-input {
+  width: 100%; max-width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.75rem 1rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text);
+  text-align: center;
+  margin: 1rem auto 1.5rem;
+  display: block;
+  transition: border-color 0.2s;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.name-input::placeholder { color: var(--muted); }
+
+/* ── RESULTS ── */
+#screen-results {
+  animation: fadeUp 0.6s ease both;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.results-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.badge-dominant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 3px;
+  margin: 0.75rem auto;
+  font-size: 0.85rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.radar-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.radar-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.score-label {
+  font-size: 0.7rem;
+  width: 110px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.score-label .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.score-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.score-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0;
+}
+
+.score-pct {
+  font-size: 0.65rem;
+  width: 36px;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* ── PROFIL CARDS ── */
+.profil-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 520px) { .profil-cards { grid-template-columns: 1fr; } }
+
+.profil-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.25rem;
+  border-top-width: 3px;
+}
+
+.profil-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.15rem;
+}
+
+.profil-card .rank-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.info-row {
+  margin-bottom: 0.5rem;
+}
+
+.info-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+
+.info-val {
+  font-size: 0.73rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ── ACTIONS ── */
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* ── INTERPRETATION TABLE ── */
+.interp-row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.interp-row:last-child { border-bottom: none; }
+
+.interp-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.interp-q {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.interp-theme {
+  font-size: 0.72rem;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.interp-label {
+  margin-left: auto;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-align: right;
+  font-style: italic;
+}
+
+.interp-profils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.interp-badge {
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+.interp-detail {
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none !important; }
+
+/* ── LOADING ── */
+.loading-dots {
+  display: inline-flex; gap: 4px;
+}
+
+.loading-dots span {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: blink 1.2s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.15; }
+  40%           { opacity: 1; }
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 2rem; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1.5rem;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  color: var(--text);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ─── HEADER ─── -->
+  <header class="brand">
+    <div class="brand-label">Process Communication Model®</div>
+    <h1>Identifier son <em>Profil PCM</em></h1>
+    <p>6 questions · Analyse instantanée · Résultats détaillés</p>
+  </header>
+
+  <!-- ─── SCREEN: START ─── -->
+  <div id="screen-start">
+    <div class="intro-card">
+      <h2>Bienvenue</h2>
+      <p>Ce questionnaire identifie votre profil Process Com parmi les 6 types de personnalité.</p>
+      <p>Répondez spontanément — il n'y a pas de bonne ou mauvaise réponse.</p>
+      <div class="profils-chips" id="chips-start"></div>
+      <input class="name-input" type="text" id="input-nom" placeholder="Votre prénom (optionnel)" maxlength="40" />
+      <button class="btn btn-primary" onclick="startQuiz()">Commencer →</button>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN: QUIZ ─── -->
+  <div id="screen-quiz" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="prog-label">Question 1 / 6</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+
+    <div class="card" id="question-card">
+      <div class="card-tag" id="q-theme"></div>
+      <h2 id="q-text"></h2>
+      <div class="card-hint">Sélectionnez une ou plusieurs réponses qui vous correspondent</div>
+      <div class="choices" id="q-choices"></div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="btn-prev" onclick="prevQuestion()">← Précédent</button>
+      <button class="btn btn-danger" onclick="resetQuiz()">Recommencer</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN: RESULTS ─── -->
+  <div id="screen-results" class="hidden">
+    <div class="results-header">
+      <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem">Analyse complète</div>
+      <h2 id="res-nom"></h2>
+      <div id="res-badge"></div>
+    </div>
+
+    <div class="radar-section">
+      <div class="radar-title">Scores par profil</div>
+      <div id="scores-bars"></div>
+    </div>
+
+    <div class="radar-section" style="margin-bottom:1.5rem">
+      <div class="radar-title">Lecture par question — clé d'interprétation PCM</div>
+      <div id="q-interpretation"></div>
+    </div>
+
+    <div class="profil-cards" id="profil-cards"></div>
+
+    <div class="results-actions">
+      <button class="btn btn-ghost" onclick="exportJSON()">↓ Exporter JSON</button>
+      <button class="btn btn-ghost" onclick="printResults()">⎙ Imprimer</button>
+      <button class="btn btn-primary" onclick="resetQuiz()">↺ Refaire le test</button>
+    </div>
+  </div>
+
+</div><!-- /shell -->
+
+<div class="toast" id="toast"></div>
+
+<!-- ─────────────────── SCRIPT ─────────────────── -->
+<script>
+// ── DATA (mirror du Python) ──────────────────────────────────────────
+const PROFILS = {
+  PE: { nom: "Penseur",       couleur: "#5b8fc9", bg: "rgba(91,143,201,0.12)"  },
+  EM: { nom: "Empathique",    couleur: "#7ab870", bg: "rgba(122,184,112,0.12)" },
+  TR: { nom: "Travaillomane", couleur: "#d4883a", bg: "rgba(212,136,58,0.12)"  },
+  RE: { nom: "Rebelle",       couleur: "#c95a3a", bg: "rgba(201,90,58,0.12)"   },
+  PR: { nom: "Promoteur",     couleur: "#9a5aab", bg: "rgba(154,90,171,0.12)"  },
+  RV: { nom: "Rêveur",        couleur: "#5aabb8", bg: "rgba(90,171,184,0.12)"  },
+};
+
+const DESCRIPTIONS = {
+  PE: {
+    titre:"Penseur", force:"Logique, précis, organisé, rigoureux, fiable",
+    besoin:"Reconnaissance de sa pensée et de sa compétence intellectuelle",
+    stress:"Sur-contrôle, procédurisation excessive, isolement relationnel",
+    canal:"Requestif — pose des questions factuelles, demande des données précises",
+    conseil:"Donnez-lui des faits, du temps pour réfléchir et des règles claires. Évitez l'ambiguïté.",
+    masque1:"Grand Bossseur, très carré, respecte les délais",
+    masque2:"Surinvestit les procédures, se coupe des autres",
+    immeuble:"Base de l'immeuble (étage 1)"
+  },
+  EM: {
+    titre:"Empathique", force:"Chaleureux, à l'écoute, empathique, créatif, intuitif",
+    besoin:"Reconnaissance de sa personne, être aimé(e) et apprécié(e)",
+    stress:"S'oublie, dépendance à l'approbation, erreurs dites 'stupides', tristesse",
+    canal:"Nourricier — s'occupe des autres, cherche l'harmonie relationnelle",
+    conseil:"Créez un lien personnel avant de parler business. Soyez chaleureux et sincère.",
+    masque1:"S'effondre en pleurs, se sent nul(le), cherche l'approbation",
+    masque2:"Fait des erreurs 'stupides', culpabilité et tristesse",
+    immeuble:"Base de l'immeuble (étage 1)"
+  },
+  TR: {
+    titre:"Travaillomane", force:"Responsable, fiable, organisé, travailleur, consciencieux",
+    besoin:"Reconnaissance de son travail et de sa contribution concrète",
+    stress:"Sur-travail, perfectionnisme paralysant, ne délègue pas, se culpabilise",
+    canal:"Requestif / Directif — orienté tâche, efficacité et résultats mesurables",
+    conseil:"Soyez factuel, concret et allez droit au but. Respectez son temps et ses engagements.",
+    masque1:"Référent fiable, ne tient pas ses engagements sous stress (Persévérant)",
+    masque2:"Surcharge de travail, besoin d'être respecté dans ses valeurs",
+    immeuble:"Base de l'immeuble (étage 1)"
+  },
+  RE: {
+    titre:"Rebelle", force:"Créatif, spontané, drôle, enthousiaste, adaptable",
+    besoin:"Contact ludique, excitation, stimulation et liberté",
+    stress:"Blaming, résistance passive, critique systématique, ne passe plus à l'action",
+    canal:"Emotif — réactions spontanées, humour, jeu, interaction vive",
+    conseil:"Soyez ludique et énergique. Impliquez-le par la créativité et l'enthousiasme.",
+    masque1:"Liberté, bonne humeur, travail varié et créatif",
+    masque2:"Supporte mal la routine, cherche l'excitation",
+    immeuble:"Étages intermédiaires de l'immeuble"
+  },
+  PR: {
+    titre:"Promoteur", force:"Charismatique, adaptable, décisif, ambitieux, performant",
+    besoin:"Défi, risque, pouvoir d'action et résultats immédiats",
+    stress:"Manipulation, prise de risque excessive, mépris ou ignorance des autres",
+    canal:"Directif — direct, affirmatif, court, orienté résultat et défi",
+    conseil:"Soyez bref et percutant. Mettez en avant les enjeux et le défi. Pas de détails inutiles.",
+    masque1:"Ne supporte pas les gens déloyaux, besoin de confiance et d'engagement",
+    masque2:"Persévérant dans ses valeurs (loyauté, engagement)",
+    immeuble:"Étages élevés de l'immeuble (5e ou 6e)"
+  },
+  RV: {
+    titre:"Rêveur", force:"Imaginatif, calme, indépendant, perspicace, profond",
+    besoin:"Solitude, espace, calme intérieur et temps de réflexion",
+    stress:"Passivité, retrait, absence mentale, procrastination",
+    canal:"Requestif indirect — réfléchi, doit être sollicité explicitement pour agir",
+    conseil:"Donnez des consignes directes et claires. Laissez-lui du temps. Invitez-le explicitement.",
+    masque1:"Souhaite avancer sans trop de contraintes, aime réfléchir seul",
+    masque2:"Besoin de liberté intérieure, rêve de projets autonomes",
+    immeuble:"Étages élevés de l'immeuble (5e ou 6e)"
+  },
+};
+
+// Logique d'interprétation par question (source : livre PCM Coaching, Dunod)
+const INTERPRETATION = {
+  q1: { label: "Base probable", detail: "Les points forts attribués par l'entourage révèlent la BASE de personnalité — le type le plus ancré, celui qui se manifeste le plus visiblement." },
+  q2: { label: "5e / 6e étage probable", detail: "Les difficultés de communication avec certains types révèlent les étages hauts de l'immeuble, là où résident les besoins peu nourris." },
+  q3: { label: "Phase actuelle", detail: "L'environnement où l'on se sent à l'aise et motivé reflète le type en PHASE — celui dont les besoins psychologiques sont prioritaires aujourd'hui." },
+  q4: { label: "Mécommunication 1er degré", detail: "La réaction sous pression légère indique le processus de mécommunication de la phase actuelle." },
+  q5: { label: "Mécommunication 2e degré / Base", detail: "La réaction sous stress intense renvoie au mécanisme d'échec du 2e degré, souvent ancré dans la base." },
+  q6: { label: "Étage au-dessus de la phase", detail: "La qualité idéale à développer pointe vers l'étage immédiatement au-dessus de la phase — le prochain besoin à nourrir." },
+};
+
+const QUESTIONS = [
+  {
+    id:1,
+    theme:"Points forts perçus par l'entourage",
+    interpretation: "q1",
+    question:"Quels sont les trois principaux points forts que votre entourage professionnel et personnel vous attribue le plus souvent ?",
+    hint:"Pensez à ce que vos collègues, amis et proches disent spontanément de vous.",
+    choix:[
+      {texte:"Logique, précis(e), organisé(e) — on me dit rigoureux/se et fiable", profil:"PE"},
+      {texte:"Chaleureux/se, à l'écoute, bienveillant(e) — on apprécie ma sensibilité", profil:"EM"},
+      {texte:"Travailleur/se, fiable, sérieux/se — on compte sur moi pour tenir les engagements", profil:"TR"},
+      {texte:"Créatif/ve, spontané(e), drôle — je mets de la vie et de l'énergie dans le groupe", profil:"RE"},
+      {texte:"Décisif/ve, ambitieux/se, efficace — je fais avancer les choses et prends les risques", profil:"PR"},
+      {texte:"Imaginatif/ve, calme, réfléchi(e) — on me reconnaît une profondeur et une vision", profil:"RV"},
+    ]
+  },
+  {
+    id:2,
+    theme:"Difficultés de communication",
+    interpretation: "q2",
+    question:"Avec quel(s) type(s) de personnes avez-vous le plus de difficulté à communiquer ?",
+    hint:"Ces difficultés révèlent vos étages hauts — ceux dont les besoins sont peu nourris.",
+    choix:[
+      {texte:"Les gens trop dans leur tête, froids, qui ne s'engagent pas émotionnellement", profil:"PE"},
+      {texte:"Les gens trop émotifs, qui se vexent pour rien ou qui cherchent constamment l'approbation", profil:"EM"},
+      {texte:"Les perfectionnistes qui n'en finissent jamais et croulent sous le travail", profil:"TR"},
+      {texte:"Les rebelles, les baratiners, les agitateurs qui ne tiennent pas leurs engagements", profil:"RE"},
+      {texte:"Les manipulateurs, ceux qui jouent sur les gens, les opportunistes sans scrupules", profil:"PR"},
+      {texte:"Les personnes passives, absentes, qui n'expriment pas leurs besoins et ne décident pas", profil:"RV"},
+    ]
+  },
+  {
+    id:3,
+    theme:"Environnement idéal de motivation",
+    interpretation: "q3",
+    question:"Dans quel type d'environnement vous sentez-vous le plus à l'aise et le plus motivé(e) ?",
+    hint:"Cet environnement idéal reflète votre PHASE actuelle — le type dont les besoins sont prioritaires aujourd'hui.",
+    choix:[
+      {texte:"Un cadre structuré, calme, avec des règles claires et de l'espace pour réfléchir seul(e)", profil:"PE"},
+      {texte:"Un environnement chaleureux, harmonieux, avec des relations humaines authentiques et de la bienveillance", profil:"EM"},
+      {texte:"Un environnement organisé et productif, centré sur les résultats, les délais et les objectifs", profil:"TR"},
+      {texte:"Un contexte varié, stimulant et créatif, avec de la liberté, de la nouveauté et de la bonne humeur", profil:"RE"},
+      {texte:"Un milieu compétitif, à fort enjeu, où je peux agir librement et relever des défis importants", profil:"PR"},
+      {texte:"Un espace calme, peu stimulant, offrant de la solitude et de la liberté intérieure", profil:"RV"},
+    ]
+  },
+  {
+    id:4,
+    theme:"Réaction sous pression (1er degré)",
+    interpretation: "q4",
+    question:"Qu'est-ce qui crée de la pression chez vous, et comment se manifeste-t-elle concrètement ?",
+    hint:"Ces réactions sous pression légère indiquent votre processus de mécommunication lié à la phase actuelle.",
+    choix:[
+      {texte:"Je commence à tout vérifier et contrôler dans les moindres détails, je sur-procédure", profil:"PE"},
+      {texte:"Je m'oublie complètement, cherche l'approbation de tout le monde ou je me mets à pleurer", profil:"EM"},
+      {texte:"Je ne peux pas travailler avec des gens déloyaux qui ne tiennent pas leurs engagements", profil:"TR"},
+      {texte:"Je supporte mal la routine ou les contraintes excessives — je me sens étouffé(e) et démotivé(e)", profil:"RE"},
+      {texte:"Je ne supporte pas qu'on ne tienne pas ses engagements ou qu'on me mente — je perds confiance", profil:"PR"},
+      {texte:"Je me replie sur moi-même, j'attends en silence sans rien exprimer ni demander", profil:"RV"},
+    ]
+  },
+  {
+    id:5,
+    theme:"Réaction sous stress intense (2e degré)",
+    interpretation: "q5",
+    question:"Quand la pression et le stress sont très intenses, avez-vous une autre réaction, plus profonde ?",
+    hint:"Ces réactions de stress profond pointent vers le mécanisme d'échec du 2e degré, souvent lié à la base.",
+    choix:[
+      {texte:"Je craque face à la hiérarchie, je m'effondre moralement, je me sens nul(le) et honteux/se", profil:"EM"},
+      {texte:"Je deviens tellement perfectionniste que je me bloque, je ne produis plus rien d'acceptable", profil:"PE"},
+      {texte:"Je n'en fais jamais assez, je me culpabilise en permanence et travaille jusqu'à l'épuisement", profil:"TR"},
+      {texte:"Je blame tout le monde, je me plains sans agir, je résiste passivement à tout changement", profil:"RE"},
+      {texte:"Je prends des risques excessifs, j'ignore les autres et leur ressenti, je manipule", profil:"PR"},
+      {texte:"Je disparais complètement, je suis absent(e) mentalement et ne réagis plus à rien", profil:"RV"},
+    ]
+  },
+  {
+    id:6,
+    theme:"Qualité idéale à développer",
+    interpretation: "q6",
+    question:"Dans votre idéal, quelle est la nouvelle qualité que vous souhaiteriez développer prochainement dans votre vie ?",
+    hint:"Cette aspiration pointe vers l'étage juste au-dessus de votre phase — le prochain besoin à nourrir.",
+    choix:[
+      {texte:"Davantage de rigueur, de méthode et d'organisation dans ma façon de penser et d'agir", profil:"PE"},
+      {texte:"Plus d'ouverture aux autres, d'empathie et de chaleur humaine dans mes relations", profil:"EM"},
+      {texte:"Plus de sérieux dans mon travail, d'engagement et de constance dans mes projets", profil:"TR"},
+      {texte:"Plus de spontanéité, de légèreté, de créativité et de capacité à jouer et à m'amuser", profil:"RE"},
+      {texte:"Plus d'audace, d'ambition et de capacité à aller de l'avant et à prendre des risques", profil:"PR"},
+      {texte:"Plus de recul, de calme intérieur, d'espace de réflexion et de vision à long terme", profil:"RV"},
+    ]
+  },
+];
+
+// ── STATE ───────────────────────────────────────────────────────────
+let state = { current: 0, reponses: {}, nom: "" };
+
+// ── INIT ────────────────────────────────────────────────────────────
+function init() {
+  const chips = document.getElementById("chips-start");
+  chips.innerHTML = Object.entries(PROFILS).map(([k,v]) =>
+    `<div class="chip" style="color:${v.couleur};border-color:${v.couleur}44;background:${v.bg}">${v.nom}</div>`
+  ).join("");
+}
+
+function startQuiz() {
+  state.nom = document.getElementById("input-nom").value.trim() || "Anonyme";
+  state.current = 0;
+  state.reponses = {};
+  show("screen-quiz");
+  renderQuestion();
+}
+
+// ── QUIZ ────────────────────────────────────────────────────────────
+function renderQuestion() {
+  const q = QUESTIONS[state.current];
+  const sel = state.reponses[`q${q.id}`] || [];
+
+  document.getElementById("q-theme").textContent = q.theme;
+  document.getElementById("q-text").textContent  = q.question;
+  document.querySelector(".card-hint").textContent = q.hint || "Sélectionnez une ou plusieurs réponses qui vous correspondent.";
+  document.getElementById("prog-label").textContent = `Question ${state.current + 1} / ${QUESTIONS.length}`;
+  const pct = Math.round((state.current / QUESTIONS.length) * 100);
+  document.getElementById("prog-pct").textContent  = `${pct}%`;
+  document.getElementById("prog-fill").style.width = `${pct}%`;
+
+  document.getElementById("btn-prev").style.visibility = state.current === 0 ? "hidden" : "visible";
+
+  const container = document.getElementById("q-choices");
+  container.innerHTML = q.choix.map((c, i) => {
+    const isSelected = sel.includes(c.profil);
+    return `<div class="choice ${isSelected ? 'selected' : ''}" onclick="toggleChoice('${c.profil}')">
+      <div class="choice-check">${isSelected ? '✓' : ''}</div>
+      <div class="choice-text">${c.texte}</div>
+    </div>`;
+  }).join("");
+
+  updateNextBtn();
+
+  // Animate card
+  const card = document.getElementById("question-card");
+  card.style.animation = "none";
+  card.offsetHeight;
+  card.style.animation = "fadeUp 0.4s ease both";
+}
+
+function toggleChoice(profil) {
+  const qKey = `q${QUESTIONS[state.current].id}`;
+  if (!state.reponses[qKey]) state.reponses[qKey] = [];
+  const arr = state.reponses[qKey];
+  const idx = arr.indexOf(profil);
+  if (idx >= 0) arr.splice(idx, 1); else arr.push(profil);
+  renderQuestion();
+}
+
+function updateNextBtn() {
+  const qKey = `q${QUESTIONS[state.current].id}`;
+  const hasAnswer = (state.reponses[qKey] || []).length > 0;
+  const btn = document.getElementById("btn-next");
+  btn.disabled = !hasAnswer;
+  btn.textContent = state.current === QUESTIONS.length - 1 ? "Voir mes résultats →" : "Suivant →";
+}
+
+function nextQuestion() {
+  if (state.current < QUESTIONS.length - 1) {
+    state.current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (state.current > 0) { state.current--; renderQuestion(); }
+}
+
+// ── ANALYSE ─────────────────────────────────────────────────────────
+function analyser(reponses) {
+  const scores = {};
+  Object.keys(PROFILS).forEach(p => scores[p] = 0);
+  let total = 0;
+
+  QUESTIONS.forEach(q => {
+    const sel = reponses[`q${q.id}`] || [];
+    q.choix.forEach(c => {
+      if (sel.includes(c.profil)) { scores[c.profil] += 2; total += 2; }
+    });
+  });
+
+  const classement = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const pcts = {};
+  Object.entries(scores).forEach(([p,s]) => pcts[p] = total ? +(s/total*100).toFixed(1) : 0);
+
+  return { scores, pourcentages: pcts, classement, dominant: classement[0][0], secondaire: classement[1][0], total };
+}
+
+// ── RESULTS ─────────────────────────────────────────────────────────
+function showResults() {
+  document.getElementById("prog-fill").style.width = "100%";
+  document.getElementById("prog-pct").textContent  = "100%";
+
+  const r = analyser(state.reponses);
+  const dom = PROFILS[r.dominant];
+
+  document.getElementById("res-nom").textContent = state.nom;
+  document.getElementById("res-badge").innerHTML = `
+    <div class="badge-dominant" style="background:${dom.bg};border:1px solid ${dom.couleur}44;color:${dom.couleur}">
+      Profil dominant · ${dom.nom}
+    </div>`;
+
+  // Barres
+  const barsEl = document.getElementById("scores-bars");
+  barsEl.innerHTML = r.classement.map(([p, s]) => `
+    <div class="score-row">
+      <div class="score-label">
+        <div class="dot" style="background:${PROFILS[p].couleur}"></div>
+        ${PROFILS[p].nom}
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar" id="bar-${p}" style="background:${PROFILS[p].couleur};width:0%"></div>
+      </div>
+      <div class="score-pct">${r.pourcentages[p]}%</div>
+    </div>`).join("");
+
+  requestAnimationFrame(() => {
+    r.classement.forEach(([p]) => {
+      const el = document.getElementById(`bar-${p}`);
+      if (el) setTimeout(() => el.style.width = r.pourcentages[p] + "%", 100);
+    });
+  });
+
+  // ── Lecture par question (interprétation PCM) ──
+  const qInterp = document.getElementById("q-interpretation");
+  qInterp.innerHTML = QUESTIONS.map(q => {
+    const sel = state.reponses[`q${q.id}`] || [];
+    const interp = INTERPRETATION[`q${q.id}`];
+    const selProfils = sel.map(p => {
+      const pr = PROFILS[p]; const de = DESCRIPTIONS[p];
+      return `<span class="interp-badge" style="color:${pr.couleur};background:${pr.bg};border:1px solid ${pr.couleur}44">${de.titre}</span>`;
+    }).join(" ");
+    return `<div class="interp-row">
+      <div class="interp-header">
+        <span class="interp-q">Q${q.id}</span>
+        <span class="interp-theme">${q.theme}</span>
+        <span class="interp-label" title="${interp.detail}">${interp.label}</span>
+      </div>
+      <div class="interp-profils">${selProfils || '<span style="color:var(--muted);font-size:0.7rem">—</span>'}</div>
+      <div class="interp-detail">${interp.detail}</div>
+    </div>`;
+  }).join("");
+
+  // ── Cartes profil dominant + secondaire ──
+  const cards = document.getElementById("profil-cards");
+  const topTwo = [r.dominant, r.secondaire];
+  cards.innerHTML = topTwo.map((p, i) => {
+    const d = DESCRIPTIONS[p];
+    const c = PROFILS[p].couleur;
+    return `<div class="profil-card" style="border-top-color:${c}">
+      <div class="rank-label">${i === 0 ? '🏆 Profil dominant' : '🥈 Profil secondaire'}</div>
+      <h3 style="color:${c}">${d.titre}</h3>
+      <div class="info-row"><div class="info-label">Forces</div><div class="info-val">${d.force}</div></div>
+      <div class="info-row"><div class="info-label">Besoin psychologique</div><div class="info-val">${d.besoin}</div></div>
+      <div class="info-row"><div class="info-label">Sous stress</div><div class="info-val">${d.stress}</div></div>
+      <div class="info-row"><div class="info-label">Canal de communication</div><div class="info-val">${d.canal}</div></div>
+      <div class="info-row"><div class="info-label">Pour bien communiquer</div><div class="info-val">${d.conseil}</div></div>
+    </div>`;
+  }).join("");
+
+  show("screen-results");
+}
+
+// ── EXPORT ──────────────────────────────────────────────────────────
+function exportJSON() {
+  const r = analyser(state.reponses);
+  const data = {
+    nom: state.nom,
+    date: new Date().toISOString(),
+    profil_dominant: r.dominant,
+    profil_secondaire: r.secondaire,
+    scores: r.scores,
+    pourcentages: r.pourcentages,
+    classement: r.classement.map(([p,s]) => ({ profil: PROFILS[p].nom, code: p, score: s, pct: r.pourcentages[p] })),
+    reponses_brutes: state.reponses,
+    descriptions: {
+      dominant:   DESCRIPTIONS[r.dominant],
+      secondaire: DESCRIPTIONS[r.secondaire],
+    }
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement("a");
+  a.href = url; a.download = `pcm_${state.nom.replace(/\s+/,"_")}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  toast("Export JSON téléchargé ✓");
+}
+
+function printResults() { window.print(); }
+
+// ── UTILS ────────────────────────────────────────────────────────────
+function show(screenId) {
+  ["screen-start","screen-quiz","screen-results"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== screenId);
+  });
+}
+
+function resetQuiz() {
+  state = { current: 0, reponses: {}, nom: "" };
+  document.getElementById("input-nom").value = "";
+  show("screen-start");
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+// ── START ────────────────────────────────────────────────────────────
+init();
+</script>
+
+</body>
+</html>
