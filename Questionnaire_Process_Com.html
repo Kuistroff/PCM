@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Process Com · Profil de Personnalité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f4efe6;--cream2:#ede6d8;--cream3:#e6ddd0;
+  --ink:#1c1814;--ink2:#3d3428;--muted:#9a8f7e;--rule:#d4c9b4;
+  --gold:#b8912a;--gold2:#d4a843;
+  --PE:#4a6fa5;--PE-l:#e8eef7;
+  --EM:#5a8a4a;--EM-l:#eaf3e7;
+  --TR:#c07030;--TR-l:#faf0e6;
+  --RE:#c0402a;--RE-l:#faeae7;
+  --PR:#7a3d8a;--PR-l:#f2eaf5;
+  --RV:#2a8090;--RV-l:#e5f3f5;
+}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:'Lato',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:1}
+.shell{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 18px 80px}
+
+/* MASTHEAD */
+.masthead{text-align:center;padding:44px 0 28px;border-bottom:2px solid var(--ink);margin-bottom:36px}
+.masthead-label{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.masthead h1{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,48px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.masthead h1 em{font-style:italic;color:var(--gold)}
+.masthead-sub{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:28px;animation:fadeUp .4s ease both}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.prog-track{height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--ink);border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* BLOC LABEL */
+.bloc-label{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.bloc-label::before,.bloc-label::after{content:'';flex:1;height:1px;background:var(--rule)}
+
+/* CARD */
+.card{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--ink);border-radius:2px;padding:28px 24px 22px;margin-bottom:18px;box-shadow:0 2px 18px rgba(28,24,20,.06);animation:fadeUp .35s ease both}
+.card-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.card h2{font-family:'Playfair Display',serif;font-size:clamp(16px,3.5vw,20px);font-weight:700;line-height:1.35;margin-bottom:6px}
+.card-hint{font-size:12px;color:var(--muted);font-style:italic;line-height:1.5;margin-bottom:20px;border-left:2px solid var(--rule);padding-left:10px}
+
+/* CHOICES */
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border:1px solid var(--rule);border-radius:2px;cursor:pointer;transition:all .16s ease;background:var(--cream);-webkit-tap-highlight-color:transparent;user-select:none}
+.choice:hover{border-color:var(--ink2);background:var(--cream2)}
+.choice.selected{border-color:var(--ink);background:var(--ink)}
+.choice.selected .choice-text{color:#fff}
+.choice-box{width:17px;height:17px;border:1.5px solid var(--rule);border-radius:2px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .16s ease;background:#fff}
+.choice.selected .choice-box{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+.choice-text{font-size:13.5px;line-height:1.5;color:var(--ink2);transition:color .16s}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{font-family:'Lato',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px;border-radius:2px;border:1.5px solid transparent;cursor:pointer;transition:all .16s ease;-webkit-tap-highlight-color:transparent}
+.btn-ghost{background:transparent;border-color:var(--rule);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--muted);color:var(--ink)}
+.btn-primary{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn-primary:hover{background:var(--ink2)}
+.btn-primary:disabled{opacity:.3;cursor:not-allowed}
+.btn-reset{background:transparent;border-color:transparent;color:var(--muted);font-size:10px;padding:8px 10px}
+.btn-reset:hover{color:var(--RE)}
+
+/* START */
+#screen-start{animation:fadeUp .6s ease both}
+.start-card{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--gold);border-radius:2px;padding:36px 28px;text-align:center;box-shadow:0 2px 18px rgba(28,24,20,.06)}
+.start-card h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:10px}
+.start-card p{font-size:13px;color:var(--muted);line-height:1.7;max-width:420px;margin:0 auto 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px 0 24px}
+.chip{font-size:11px;font-weight:700;letter-spacing:.05em;padding:4px 12px;border-radius:20px;border:1.5px solid}
+.name-field{display:block;width:100%;max-width:280px;margin:0 auto 24px;padding:11px 16px;font-family:'Lato',sans-serif;font-size:14px;color:var(--ink);background:var(--cream);border:1px solid var(--rule);border-radius:2px;text-align:center;transition:border-color .16s}
+.name-field:focus{outline:none;border-color:var(--ink)}
+.name-field::placeholder{color:var(--muted)}
+.blocs-preview{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 24px}
+.bloc-chip{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--rule);border-radius:20px;color:var(--muted)}
+
+/* RESULTS */
+#screen-results{animation:fadeUp .5s ease both}
+.res-header{text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.res-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.res-header h2{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,36px);font-weight:900;line-height:1.1}
+.dominant-badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 18px;border-radius:2px;font-size:13px;font-weight:700;letter-spacing:.04em;border:1.5px solid}
+.phase-badge{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 14px;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px dashed;opacity:.9}
+
+/* SECTION BOXES */
+.res-section{background:#fff;border:1px solid var(--rule);border-radius:2px;padding:24px 20px;margin-bottom:16px;box-shadow:0 2px 14px rgba(28,24,20,.05)}
+.res-section-title{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+
+/* IMMEUBLE */
+.immeuble{display:flex;flex-direction:column;gap:5px}
+.etage{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:2px;border:1px solid transparent;animation:slideIn .4s ease both}
+.etage-rank{font-size:10px;font-weight:700;width:20px;text-align:center;color:var(--muted);flex-shrink:0}
+.etage-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;width:22px;flex-shrink:0;text-align:center}
+.etage-name{font-size:12px;font-weight:700;width:100px;flex-shrink:0}
+.etage-bar-wrap{flex:1;height:5px;background:var(--cream2);border-radius:3px;overflow:hidden}
+.etage-bar{height:100%;border-radius:3px;width:0;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.etage-score{font-size:11px;font-weight:700;width:44px;text-align:right;flex-shrink:0}
+.etage.is-base::after{content:'BASE';font-size:8px;letter-spacing:.15em;background:var(--ink);color:var(--cream);padding:1px 5px;border-radius:1px;flex-shrink:0}
+.etage.is-phase::after{content:'PHASE';font-size:8px;letter-spacing:.15em;background:var(--gold);color:#fff;padding:1px 5px;border-radius:1px;flex-shrink:0}
+
+/* PHASE SECTION */
+.phase-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px}
+@media(max-width:500px){.phase-grid{grid-template-columns:1fr}}
+.phase-mini{padding:10px 12px;border-radius:2px;border:1px solid var(--rule)}
+.phase-mini-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.phase-mini-val{font-size:12px;font-weight:700}
+
+/* PROFIL DUO */
+.profil-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:480px){.profil-duo{grid-template-columns:1fr}}
+.profil-card{background:#fff;border:1px solid var(--rule);border-top:4px solid;border-radius:2px;padding:18px 16px;box-shadow:0 2px 10px rgba(28,24,20,.04)}
+.profil-card-rank{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.profil-card-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:12px}
+.pinfo{margin-bottom:8px}
+.pinfo-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.pinfo-val{font-size:12px;line-height:1.5;color:var(--ink2)}
+
+/* BLOC SCORES */
+.bloc-scores{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:480px){.bloc-scores{grid-template-columns:1fr}}
+.bloc-score-row{padding:8px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--cream)}
+.bsr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.bsr-name{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bsr-pct{font-size:11px;font-weight:700}
+
+/* ACTIONS */
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--rule)}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);font-size:10px;color:var(--muted);letter-spacing:.04em;line-height:1.7}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="masthead">
+  <div class="masthead-label">Process Communication Model®</div>
+  <h1>Identifier son <em>Profil</em></h1>
+  <div class="masthead-sub">48 questions · 8 blocs · Analyse complète</div>
+</header>
+
+<!-- START -->
+<div id="screen-start">
+  <div class="start-card">
+    <h2>Bienvenue</h2>
+    <p>Ce questionnaire identifie votre profil parmi les 6 types du Process Communication Model, y compris votre <strong>base</strong> (profil dominant) et votre <strong>phase</strong> (profil actif aujourd'hui).</p>
+    <p>Répondez spontanément — il n'y a pas de bonne réponse.</p>
+    <div class="chips" id="chips"></div>
+    <div class="blocs-preview">
+      <span class="bloc-chip">Perception</span>
+      <span class="bloc-chip">Communication</span>
+      <span class="bloc-chip">Forces</span>
+      <span class="bloc-chip">Environnement</span>
+      <span class="bloc-chip">Motivations</span>
+      <span class="bloc-chip">Besoins</span>
+      <span class="bloc-chip">Stress modéré</span>
+      <span class="bloc-chip">Stress intense</span>
+    </div>
+    <input class="name-field" id="input-nom" type="text" placeholder="Votre prénom (optionnel)" maxlength="40">
+    <button class="btn btn-primary" onclick="startQuiz()">Commencer le questionnaire →</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="hidden">
+  <div class="progress-wrap">
+    <div class="prog-meta">
+      <span id="prog-label">Question 1 / 48</span>
+      <span id="prog-pct">0 %</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div id="bloc-label-wrap"></div>
+  <div class="card" id="q-card">
+    <div class="card-eyebrow" id="q-eyebrow"></div>
+    <h2 id="q-text"></h2>
+    <div class="choices" id="q-choices"></div>
+  </div>
+  <div class="nav">
+    <button class="btn btn-ghost" id="btn-prev" onclick="prevQ()">← Retour</button>
+    <button class="btn btn-reset" onclick="confirmReset()">Recommencer</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Suivant →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results" class="hidden">
+
+  <div class="res-header">
+    <div class="res-eyebrow">Analyse complète</div>
+    <h2 id="res-nom">—</h2>
+    <div id="res-badges"></div>
+  </div>
+
+  <div class="res-section">
+    <div class="res-section-title">Votre immeuble de personnalité</div>
+    <div class="immeuble" id="immeuble"></div>
+  </div>
+
+  <div class="res-section">
+    <div class="res-section-title">Détermination de la Phase</div>
+    <div class="phase-grid" id="phase-grid"></div>
+    <div id="phase-expl" style="margin-top:12px;font-size:12px;color:var(--muted);font-style:italic;line-height:1.6;border-left:2px solid var(--rule);padding-left:10px"></div>
+  </div>
+
+  <div class="profil-duo" id="profil-duo"></div>
+
+  <div class="res-section">
+    <div class="res-section-title">Scores par bloc thématique</div>
+    <div class="bloc-scores" id="bloc-scores"></div>
+  </div>
+
+  <div class="res-actions">
+    <button class="btn btn-ghost" onclick="exportJSON()">↓ Exporter JSON</button>
+    <button class="btn btn-ghost" onclick="window.print()">⎙ Imprimer</button>
+    <button class="btn btn-primary" onclick="resetQuiz()">↺ Refaire le test</button>
+  </div>
+</div>
+
+<footer class="footer">
+  D'après les travaux de Taibi Kahler · Process Communication Model®<br>
+  Questionnaire à usage d'orientation — non prescriptif
+</footer>
+</div><!-- /shell -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  PROFILS & DESCRIPTIONS
+// ═══════════════════════════════════════════════════════════
+const PROFILS = {
+  TR:{ nom:"Analyseur",    c:"#c07030", l:"#faf0e6" },
+  PE:{ nom:"Persévérant",  c:"#4a6fa5", l:"#e8eef7" },
+  EM:{ nom:"Empathique",   c:"#5a8a4a", l:"#eaf3e7" },
+  RV:{ nom:"Imagineur",    c:"#2a8090", l:"#e5f3f5" },
+  RE:{ nom:"Énergiseur",   c:"#c0402a", l:"#faeae7" },
+  PR:{ nom:"Promoteur",    c:"#7a3d8a", l:"#f2eaf5" },
+};
+
+// Voisins pour le +1 secondaire (adjacence dans l'immeuble typique)
+const VOISINS = {
+  TR:["PE","EM"], PE:["TR","RV"], EM:["TR","RE"],
+  RV:["PE","PR"], RE:["EM","PR"], PR:["RV","RE"],
+};
+
+const DESCRIPTIONS = {
+  TR:{ titre:"Analyseur",   force:"Organisé, méthodique, fiable, précis, responsable", besoin:"Reconnaissance du travail bien fait et de la compétence", stress:"Sur-travail, perfectionnisme paralysant, sur-contrôle", canal:"Requestif/Directif — orienté tâche, faits et résultats", conseil:"Soyez factuel et concret. Donnez des tâches claires avec des délais précis." },
+  PE:{ titre:"Persévérant", force:"Loyal, engagé, éthique, ténace, observateur",        besoin:"Reconnaissance de ses convictions et de ses opinions",   stress:"Dogmatisme, critique des valeurs de l'autre, rigidité",  canal:"Requestif — cherche les valeurs et l'opinion de l'autre", conseil:"Respectez ses convictions. Sollicitez son avis. Partagez vos valeurs." },
+  EM:{ titre:"Empathique",  force:"Chaleureux, à l'écoute, empathique, créatif",        besoin:"Reconnaissance de sa personne, être aimé et apprécié",   stress:"S'oublie, cherche l'approbation, hypersensibilité",      canal:"Nourricier — s'occupe des autres, cherche l'harmonie",   conseil:"Créez un lien personnel avant tout. Soyez chaleureux et sincère." },
+  RV:{ titre:"Imagineur",   force:"Imaginatif, calme, indépendant, perspicace, profond",besoin:"Solitude, espace intérieur, calme et temps de réflexion", stress:"Passivité, retrait, absence mentale, procrastination",   canal:"Requestif indirect — doit être sollicité explicitement",  conseil:"Donnez des consignes claires. Laissez du temps. Invitez-le à agir." },
+  RE:{ titre:"Énergiseur",  force:"Créatif, spontané, drôle, enthousiaste, adaptable",  besoin:"Contact ludique, excitation, stimulation et liberté",    stress:"Blaming, résistance passive, critique systématique",     canal:"Emotif — spontané, humour, jeu, réactivité",             conseil:"Soyez ludique et énergique. Stimulez par la créativité." },
+  PR:{ titre:"Promoteur",   force:"Charismatique, décisif, ambitieux, performant",      besoin:"Défi, risque, pouvoir d'action et résultats immédiats",  stress:"Manipulation, risque excessif, mépris des autres",       canal:"Directif — direct, court, orienté résultat et défi",     conseil:"Soyez bref et percutant. Mettez en avant les enjeux." },
+};
+
+// ═══════════════════════════════════════════════════════════
+//  BLOCS ET QUESTIONS
+//  Chaque choix : { texte, p3: profil principal (+3), p1: profil secondaire (+1) }
+// ═══════════════════════════════════════════════════════════
+const BLOCS = [
+  {
+    id:"B1", nom:"Perception du monde",
+    questions:[
+      { id:1, texte:"Lorsque vous arrivez dans un nouvel environnement, vous remarquez d'abord :",
+        choix:[
+          { texte:"L'organisation générale et la structure",      p3:"TR", p1:"PE" },
+          { texte:"Les valeurs qui semblent importantes",          p3:"PE", p1:"TR" },
+          { texte:"Les personnes présentes et leurs relations",    p3:"EM", p1:"RE" },
+          { texte:"L'atmosphère globale — j'observe en silence",  p3:"RV", p1:"PE" },
+          { texte:"L'ambiance et l'énergie du lieu",              p3:"RE", p1:"EM" },
+          { texte:"Les opportunités immédiates à saisir",         p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:2, texte:"Dans une réunion, vous êtes naturellement attentif à :",
+        choix:[
+          { texte:"La qualité et la précision des informations",  p3:"TR", p1:"PE" },
+          { texte:"La cohérence des arguments avec les valeurs",  p3:"PE", p1:"TR" },
+          { texte:"Les réactions et le ressenti des participants",p3:"EM", p1:"RE" },
+          { texte:"Les temps de silence et la profondeur",        p3:"RV", p1:"PE" },
+          { texte:"Le niveau d'engagement et d'enthousiasme",     p3:"RE", p1:"PR" },
+          { texte:"Les décisions prises et les actions à lancer", p3:"PR", p1:"TR" },
+        ]
+      },
+      { id:3, texte:"Lorsque vous découvrez un nouveau projet :",
+        choix:[
+          { texte:"Je cherche à comprendre son fonctionnement",   p3:"TR", p1:"RV" },
+          { texte:"J'évalue sa pertinence et ses valeurs",        p3:"PE", p1:"TR" },
+          { texte:"Je regarde son impact humain",                 p3:"EM", p1:"PE" },
+          { texte:"J'observe avant d'agir, je prends le temps",   p3:"RV", p1:"TR" },
+          { texte:"Je m'intéresse à ce qu'il a d'amusant et créatif",p3:"RE",p1:"EM"},
+          { texte:"Je regarde ce qu'il permet d'obtenir concrètement",p3:"PR",p1:"RE"},
+        ]
+      },
+      { id:4, texte:"Ce qui attire le plus votre attention naturellement :",
+        choix:[
+          { texte:"Les détails et la précision",                  p3:"TR", p1:"PE" },
+          { texte:"Les principes et l'éthique",                   p3:"PE", p1:"TR" },
+          { texte:"Les relations humaines",                       p3:"EM", p1:"RE" },
+          { texte:"Les idées et les concepts",                    p3:"RV", p1:"PE" },
+          { texte:"Les émotions et l'énergie",                    p3:"RE", p1:"EM" },
+          { texte:"Les résultats et les opportunités",            p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:5, texte:"Quand quelqu'un vous parle, vous :",
+        choix:[
+          { texte:"Analysez le contenu et sa logique",            p3:"TR", p1:"PE" },
+          { texte:"Évaluez ses convictions et leur cohérence",    p3:"PE", p1:"TR" },
+          { texte:"Écoutez son ressenti et ses émotions",         p3:"EM", p1:"RE" },
+          { texte:"Observez calmement, sans jugement immédiat",   p3:"RV", p1:"PE" },
+          { texte:"Percevez son enthousiasme ou son énergie",     p3:"RE", p1:"EM" },
+          { texte:"Cherchez où il veut en venir concrètement",    p3:"PR", p1:"TR" },
+        ]
+      },
+      { id:6, texte:"Vous retenez plus facilement :",
+        choix:[
+          { texte:"Les procédures et les méthodes",               p3:"TR", p1:"PE" },
+          { texte:"Les enseignements moraux et les leçons",       p3:"PE", p1:"TR" },
+          { texte:"Les personnes et les liens créés",             p3:"EM", p1:"RE" },
+          { texte:"Les concepts et les idées abstraites",         p3:"RV", p1:"PE" },
+          { texte:"Les expériences marquantes et fun",            p3:"RE", p1:"EM" },
+          { texte:"Les occasions saisies et les résultats",       p3:"PR", p1:"RE" },
+        ]
+      },
+    ]
+  },
+  {
+    id:"B2", nom:"Communication",
+    questions:[
+      { id:7, texte:"Pour être convaincu par quelqu'un :",
+        choix:[
+          { texte:"J'ai besoin de faits précis et vérifiables",   p3:"TR", p1:"PE" },
+          { texte:"J'ai besoin de cohérence et d'intégrité",      p3:"PE", p1:"TR" },
+          { texte:"J'ai besoin de confiance et de lien humain",   p3:"EM", p1:"RE" },
+          { texte:"J'ai besoin de temps pour intégrer",           p3:"RV", p1:"PE" },
+          { texte:"J'ai besoin d'enthousiasme et d'énergie",      p3:"RE", p1:"PR" },
+          { texte:"J'ai besoin d'un objectif clair et stimulant", p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:8, texte:"Vous préférez qu'on vous parle :",
+        choix:[
+          { texte:"De façon structurée et précise",               p3:"TR", p1:"PE" },
+          { texte:"Avec conviction et engagement",                p3:"PE", p1:"TR" },
+          { texte:"Avec chaleur et bienveillance",                p3:"EM", p1:"RE" },
+          { texte:"Avec calme, sans pression",                    p3:"RV", p1:"PE" },
+          { texte:"Avec spontanéité et vivacité",                 p3:"RE", p1:"PR" },
+          { texte:"Avec efficacité et clarté",                    p3:"PR", p1:"TR" },
+        ]
+      },
+      { id:9, texte:"Dans un échange difficile, vous :",
+        choix:[
+          { texte:"Posez des questions pour clarifier",           p3:"TR", p1:"PE" },
+          { texte:"Défendez vos idées et vos valeurs",            p3:"PE", p1:"TR" },
+          { texte:"Cherchez l'harmonie et apaisez",               p3:"EM", p1:"RE" },
+          { texte:"Prenez du recul et observez",                  p3:"RV", p1:"PE" },
+          { texte:"Tentez de détendre l'atmosphère",              p3:"RE", p1:"EM" },
+          { texte:"Allez droit au but",                           p3:"PR", p1:"TR" },
+        ]
+      },
+      { id:10, texte:"Vous appréciez particulièrement :",
+        choix:[
+          { texte:"La précision et la rigueur",                   p3:"TR", p1:"PE" },
+          { texte:"L'intégrité et l'honnêteté",                   p3:"PE", p1:"EM" },
+          { texte:"La bienveillance et la douceur",               p3:"EM", p1:"PE" },
+          { texte:"La discrétion et la profondeur",               p3:"RV", p1:"PE" },
+          { texte:"L'humour et la légèreté",                      p3:"RE", p1:"EM" },
+          { texte:"La franchise et l'efficacité",                 p3:"PR", p1:"TR" },
+        ]
+      },
+      { id:11, texte:"Votre style naturel en interaction :",
+        choix:[
+          { texte:"Méthodique — je suis organisé et précis",      p3:"TR", p1:"PE" },
+          { texte:"Engagé — je défends mes idées avec conviction",p3:"PE", p1:"TR" },
+          { texte:"Attentionné — je prends soin des autres",      p3:"EM", p1:"RE" },
+          { texte:"Réservé — j'observe avant d'intervenir",       p3:"RV", p1:"PE" },
+          { texte:"Vivant — je mets de l'énergie et de la couleur",p3:"RE",p1:"EM" },
+          { texte:"Direct — je vais à l'essentiel",               p3:"PR", p1:"TR" },
+        ]
+      },
+      { id:12, texte:"Lorsque vous expliquez quelque chose, vous :",
+        choix:[
+          { texte:"Structurez en étapes claires",                 p3:"TR", p1:"PE" },
+          { texte:"Argumentez avec conviction",                   p3:"PE", p1:"TR" },
+          { texte:"Encouragez et valorisez",                      p3:"EM", p1:"RE" },
+          { texte:"Synthétisez en prenant le recul nécessaire",   p3:"RV", p1:"PE" },
+          { texte:"Animez avec enthousiasme",                     p3:"RE", p1:"PR" },
+          { texte:"Poussez à l'action rapidement",                p3:"PR", p1:"RE" },
+        ]
+      },
+    ]
+  },
+  {
+    id:"B3", nom:"Forces reconnues",
+    questions:[
+      { id:13, texte:"On me reconnaît souvent :",
+        choix:[
+          { texte:"Ma rigueur et mon organisation",               p3:"TR", p1:"PE" },
+          { texte:"Ma ténacité et mes convictions",               p3:"PE", p1:"TR" },
+          { texte:"Mon empathie et ma chaleur",                   p3:"EM", p1:"RE" },
+          { texte:"Ma réflexion profonde et mon recul",           p3:"RV", p1:"PE" },
+          { texte:"Ma créativité et mon énergie",                 p3:"RE", p1:"EM" },
+          { texte:"Mon audace et ma capacité à décider",          p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:14, texte:"Mes collègues apprécient particulièrement :",
+        choix:[
+          { texte:"Mon organisation et ma fiabilité",             p3:"TR", p1:"PE" },
+          { texte:"Ma fiabilité morale et mon engagement",        p3:"PE", p1:"TR" },
+          { texte:"Mon soutien et ma disponibilité",              p3:"EM", p1:"RE" },
+          { texte:"Mon calme et ma sérénité",                     p3:"RV", p1:"PE" },
+          { texte:"Mon énergie et ma spontanéité",                p3:"RE", p1:"EM" },
+          { texte:"Ma capacité à prendre des décisions",          p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:15, texte:"Dans un groupe, naturellement :",
+        choix:[
+          { texte:"Je sécurise le cadre et la méthode",           p3:"TR", p1:"PE" },
+          { texte:"Je défends les valeurs du groupe",             p3:"PE", p1:"TR" },
+          { texte:"Je prends soin des personnes",                 p3:"EM", p1:"RE" },
+          { texte:"J'apporte du recul et de la profondeur",       p3:"RV", p1:"PE" },
+          { texte:"J'apporte du dynamisme et de la créativité",   p3:"RE", p1:"EM" },
+          { texte:"Je fais avancer les choses concrètement",      p3:"PR", p1:"TR" },
+        ]
+      },
+      { id:16, texte:"Mon principal atout professionnel :",
+        choix:[
+          { texte:"La méthode et la précision",                   p3:"TR", p1:"PE" },
+          { texte:"La persévérance et l'éthique",                 p3:"PE", p1:"TR" },
+          { texte:"La compréhension de l'autre",                  p3:"EM", p1:"RE" },
+          { texte:"L'analyse et la réflexion profonde",           p3:"RV", p1:"PE" },
+          { texte:"L'adaptabilité et la créativité",              p3:"RE", p1:"PR" },
+          { texte:"Le courage de décider et d'agir",              p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:17, texte:"Quand une difficulté apparaît, je :",
+        choix:[
+          { texte:"Organise et structure la solution",            p3:"TR", p1:"PE" },
+          { texte:"Maintiens le cap sur les valeurs",             p3:"PE", p1:"TR" },
+          { texte:"Rassure et soutiens l'équipe",                 p3:"EM", p1:"RE" },
+          { texte:"Réfléchis en profondeur avant d'agir",         p3:"RV", p1:"PE" },
+          { texte:"Invente une solution originale",               p3:"RE", p1:"PR" },
+          { texte:"Agis immédiatement",                           p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:18, texte:"Je suis fier(e) de :",
+        choix:[
+          { texte:"Mon professionnalisme et ma rigueur",          p3:"TR", p1:"PE" },
+          { texte:"Mes convictions et mes engagements",           p3:"PE", p1:"TR" },
+          { texte:"La qualité de mes relations",                  p3:"EM", p1:"RE" },
+          { texte:"Ma profondeur de réflexion et ma vision",      p3:"RV", p1:"PE" },
+          { texte:"Mon originalité et ma créativité",             p3:"RE", p1:"EM" },
+          { texte:"Mes résultats et mes succès",                  p3:"PR", p1:"RE" },
+        ]
+      },
+    ]
+  },
+  {
+    id:"B4", nom:"Environnement idéal",
+    questions:[
+      { id:19, texte:"Je travaille mieux dans un environnement :",
+        choix:[
+          { texte:"Structuré, avec des processus clairs",         p3:"TR", p1:"PE" },
+          { texte:"Aligné avec des valeurs fortes",               p3:"PE", p1:"TR" },
+          { texte:"Chaleureux, avec une bonne ambiance humaine",  p3:"EM", p1:"RE" },
+          { texte:"Calme, avec peu de distractions",              p3:"RV", p1:"PE" },
+          { texte:"Stimulant, varié et créatif",                  p3:"RE", p1:"PR" },
+          { texte:"Libre, où je peux décider et agir",            p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:20, texte:"Je préfère avoir :",
+        choix:[
+          { texte:"Des processus clairs et des rôles définis",    p3:"TR", p1:"PE" },
+          { texte:"Des objectifs porteurs de sens",               p3:"PE", p1:"TR" },
+          { texte:"Une bonne entente dans l'équipe",              p3:"EM", p1:"RE" },
+          { texte:"Peu d'interruptions pour penser en profondeur",p3:"RV", p1:"PE" },
+          { texte:"De la variété et de la nouveauté",             p3:"RE", p1:"PR" },
+          { texte:"De l'autonomie totale d'action",               p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:21, texte:"Ce qui me fatigue le plus au travail :",
+        choix:[
+          { texte:"Le désordre et l'imprécision",                 p3:"TR", p1:"PE" },
+          { texte:"L'injustice et le manque d'éthique",           p3:"PE", p1:"TR" },
+          { texte:"Les tensions humaines et les conflits",        p3:"EM", p1:"RE" },
+          { texte:"Le bruit permanent et les interruptions",      p3:"RV", p1:"PE" },
+          { texte:"La routine et la répétition",                  p3:"RE", p1:"PR" },
+          { texte:"Les contraintes inutiles et la bureaucratie",  p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:22, texte:"Je me sens performant(e) quand :",
+        choix:[
+          { texte:"Tout est planifié et bien organisé",           p3:"TR", p1:"PE" },
+          { texte:"Les objectifs sont justes et cohérents",       p3:"PE", p1:"TR" },
+          { texte:"Les personnes sont respectées et valorisées",  p3:"EM", p1:"RE" },
+          { texte:"Je peux réfléchir sans être bousculé(e)",      p3:"RV", p1:"PE" },
+          { texte:"Je peux créer et expérimenter librement",      p3:"RE", p1:"PR" },
+          { texte:"Je peux décider et agir sans contrainte",      p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:23, texte:"Je préfère travailler :",
+        choix:[
+          { texte:"Avec des experts rigoureux et fiables",        p3:"TR", p1:"PE" },
+          { texte:"Avec des personnes engagées et fiables",       p3:"PE", p1:"TR" },
+          { texte:"Avec des personnes bienveillantes et chaleureuses",p3:"EM",p1:"RE"},
+          { texte:"Seul(e) ou en très petit comité silencieux",   p3:"RV", p1:"PE" },
+          { texte:"Avec des personnes enthousiastes et créatives",p3:"RE", p1:"EM" },
+          { texte:"Avec des personnes autonomes et décisives",    p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:24, texte:"Mon environnement idéal favorise avant tout :",
+        choix:[
+          { texte:"L'efficacité et la précision",                 p3:"TR", p1:"PE" },
+          { texte:"L'éthique et le sens",                         p3:"PE", p1:"TR" },
+          { texte:"La qualité des relations humaines",            p3:"EM", p1:"RE" },
+          { texte:"La concentration et la réflexion profonde",    p3:"RV", p1:"PE" },
+          { texte:"L'innovation et la créativité",                p3:"RE", p1:"PR" },
+          { texte:"L'action et les résultats rapides",            p3:"PR", p1:"RE" },
+        ]
+      },
+    ]
+  },
+  {
+    id:"B5", nom:"Motivations actuelles",
+    questions:[
+      { id:25, texte:"Aujourd'hui, ce qui me motive le plus :",
+        choix:[
+          { texte:"Réussir un travail de grande qualité",         p3:"TR", p1:"PE" },
+          { texte:"Défendre ce qui me paraît juste",              p3:"PE", p1:"TR" },
+          { texte:"Être utile et soutenir les autres",            p3:"EM", p1:"RE" },
+          { texte:"Comprendre davantage, approfondir mes connaissances",p3:"RV",p1:"PE"},
+          { texte:"M'amuser et vivre des expériences nouvelles",  p3:"RE", p1:"PR" },
+          { texte:"Relever des défis et dépasser mes limites",    p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:26, texte:"J'aimerais développer en moi :",
+        choix:[
+          { texte:"Mon expertise et ma maîtrise technique",       p3:"TR", p1:"PE" },
+          { texte:"Mon influence et ma capacité à convaincre",    p3:"PE", p1:"PR" },
+          { texte:"Mon impact humain et ma générosité",           p3:"EM", p1:"RE" },
+          { texte:"Ma sagesse et ma profondeur de vision",        p3:"RV", p1:"PE" },
+          { texte:"Ma spontanéité et ma créativité",              p3:"RE", p1:"EM" },
+          { texte:"Mon audace et ma capacité à prendre des risques",p3:"PR",p1:"RE"},
+        ]
+      },
+      { id:27, texte:"Je ressens davantage le besoin :",
+        choix:[
+          { texte:"D'être reconnu(e) pour mon travail accompli",  p3:"TR", p1:"PE" },
+          { texte:"D'être reconnu(e) pour mes convictions",       p3:"PE", p1:"TR" },
+          { texte:"D'être reconnu(e) pour qui je suis en tant que personne",p3:"EM",p1:"RE"},
+          { texte:"D'avoir du temps et de l'espace pour moi",     p3:"RV", p1:"PE" },
+          { texte:"De vivre des expériences fortes et amusantes", p3:"RE", p1:"PR" },
+          { texte:"D'agir librement et d'obtenir des résultats",  p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:28, texte:"Ce que je cherche actuellement :",
+        choix:[
+          { texte:"La maîtrise et l'excellence",                  p3:"TR", p1:"PE" },
+          { texte:"Le sens et la cohérence de mes actions",       p3:"PE", p1:"TR" },
+          { texte:"La connexion et les liens humains forts",      p3:"EM", p1:"RE" },
+          { texte:"Le recul, la paix et la réflexion",            p3:"RV", p1:"PE" },
+          { texte:"Le plaisir et l'expérience immédiate",         p3:"RE", p1:"PR" },
+          { texte:"L'intensité et les défis stimulants",          p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:29, texte:"Ce qui me donne vraiment de l'énergie :",
+        choix:[
+          { texte:"Bien faire et livrer un travail impeccable",   p3:"TR", p1:"PE" },
+          { texte:"Défendre une cause juste et importante",       p3:"PE", p1:"TR" },
+          { texte:"Aider quelqu'un à progresser",                 p3:"EM", p1:"RE" },
+          { texte:"Comprendre quelque chose de complexe",         p3:"RV", p1:"PE" },
+          { texte:"Jouer, créer, expérimenter avec liberté",      p3:"RE", p1:"PR" },
+          { texte:"Gagner, conquérir, atteindre des objectifs",   p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:30, texte:"Mon défi principal en ce moment :",
+        choix:[
+          { texte:"Optimiser et améliorer mes processus",         p3:"TR", p1:"PE" },
+          { texte:"Convaincre et fédérer autour de mes valeurs",  p3:"PE", p1:"TR" },
+          { texte:"Soutenir et encourager ceux qui en ont besoin",p3:"EM", p1:"RE" },
+          { texte:"Réfléchir et prendre les bonnes décisions",    p3:"RV", p1:"PE" },
+          { texte:"Innover et trouver des solutions créatives",   p3:"RE", p1:"PR" },
+          { texte:"Conquérir de nouveaux territoires",            p3:"PR", p1:"RE" },
+        ]
+      },
+    ]
+  },
+  {
+    id:"B6", nom:"Besoins psychologiques",
+    questions:[
+      { id:31, texte:"Ce dont j'ai le plus besoin pour me sentir bien :",
+        choix:[
+          { texte:"Que mon travail soit reconnu et valorisé",     p3:"TR", p1:"PE" },
+          { texte:"Que mes convictions soient respectées",        p3:"PE", p1:"TR" },
+          { texte:"Que je me sente aimé(e) et apprécié(e)",       p3:"EM", p1:"RE" },
+          { texte:"Avoir du temps seul(e) pour me ressourcer",    p3:"RV", p1:"PE" },
+          { texte:"Vivre des moments de plaisir et de légèreté",  p3:"RE", p1:"PR" },
+          { texte:"Relever des défis et avoir de l'autonomie",    p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:32, texte:"Je me sens bien dans ma peau quand :",
+        choix:[
+          { texte:"Mon travail est accompli avec soin",           p3:"TR", p1:"PE" },
+          { texte:"Mes valeurs sont alignées avec mes actes",     p3:"PE", p1:"TR" },
+          { texte:"Les personnes autour de moi vont bien",        p3:"EM", p1:"RE" },
+          { texte:"J'ai pu prendre le temps de réfléchir",        p3:"RV", p1:"PE" },
+          { texte:"J'ai ri et partagé des moments de joie",       p3:"RE", p1:"EM" },
+          { texte:"J'ai avancé et obtenu ce que je visais",       p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:33, texte:"Ce qui me manque quand je me sens à plat :",
+        choix:[
+          { texte:"La reconnaissance de mes compétences",         p3:"TR", p1:"PE" },
+          { texte:"Le respect de mes opinions et convictions",    p3:"PE", p1:"TR" },
+          { texte:"La chaleur humaine et le sentiment d'être aimé(e)",p3:"EM",p1:"RE"},
+          { texte:"La tranquillité et l'espace pour penser",      p3:"RV", p1:"PE" },
+          { texte:"Le contact ludique et les éclats de rire",     p3:"RE", p1:"EM" },
+          { texte:"L'action, les défis et la liberté de décider", p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:34, texte:"Pour me sentir motivé(e) durablement, j'ai besoin :",
+        choix:[
+          { texte:"Qu'on reconnaisse la qualité de mon travail",  p3:"TR", p1:"PE" },
+          { texte:"Que mon engagement soit pris au sérieux",      p3:"PE", p1:"TR" },
+          { texte:"De sentir que je compte pour les autres",      p3:"EM", p1:"RE" },
+          { texte:"De solitude et de concentration régulières",   p3:"RV", p1:"PE" },
+          { texte:"De stimulation, de jeu et de nouveauté",       p3:"RE", p1:"PR" },
+          { texte:"De liberté, d'enjeux et de victoires",         p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:35, texte:"Ce qui me recharge profondément :",
+        choix:[
+          { texte:"Finir un travail de qualité irréprochable",    p3:"TR", p1:"PE" },
+          { texte:"Défendre avec succès une cause juste",         p3:"PE", p1:"TR" },
+          { texte:"Aider quelqu'un et voir que ça change sa vie", p3:"EM", p1:"RE" },
+          { texte:"Me retrouver seul(e) dans le calme total",     p3:"RV", p1:"PE" },
+          { texte:"M'amuser vraiment et vivre dans l'instant",    p3:"RE", p1:"EM" },
+          { texte:"Atteindre un objectif ambitieux",              p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:36, texte:"Ce qui me comble profondément :",
+        choix:[
+          { texte:"Être reconnu comme expert(e) fiable et rigoureux",p3:"TR",p1:"PE"},
+          { texte:"Avoir du respect pour ma ligne de conduite",   p3:"PE", p1:"TR" },
+          { texte:"Me sentir aimé(e) pour qui je suis",           p3:"EM", p1:"RE" },
+          { texte:"Avoir de l'espace pour réfléchir à ma façon",  p3:"RV", p1:"PE" },
+          { texte:"Vivre des moments spontanés et joyeux",        p3:"RE", p1:"EM" },
+          { texte:"Gagner, réussir, être dans l'action qui compte",p3:"PR",p1:"RE" },
+        ]
+      },
+    ]
+  },
+  {
+    id:"B7", nom:"Stress modéré",
+    questions:[
+      { id:37, texte:"Sous pression légère, je remarque que :",
+        choix:[
+          { texte:"Je contrôle et vérifie davantage, je sur-organise",p3:"TR",p1:"PE"},
+          { texte:"Je critique davantage les manques d'éthique",  p3:"PE", p1:"TR" },
+          { texte:"Je me fais passer après les autres, je m'efface",p3:"EM",p1:"RE"},
+          { texte:"Je m'isole et prends encore plus de recul",    p3:"RV", p1:"PE" },
+          { texte:"Je me plains et je râle facilement",           p3:"RE", p1:"EM" },
+          { texte:"Je prends des raccourcis et j'accélère",       p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:38, texte:"Lorsque les choses se compliquent :",
+        choix:[
+          { texte:"Je vérifie tout dans les moindres détails",    p3:"TR", p1:"PE" },
+          { texte:"Je juge et critique les comportements des autres",p3:"PE",p1:"TR"},
+          { texte:"Je doute de moi et cherche l'approbation",     p3:"EM", p1:"RE" },
+          { texte:"Je me retire et m'isole dans mes pensées",     p3:"RV", p1:"PE" },
+          { texte:"Je râle et résiste à tout",                    p3:"RE", p1:"EM" },
+          { texte:"Je fonce, même sans être prêt(e)",             p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:39, texte:"Quand je suis sous pression, les autres remarquent :",
+        choix:[
+          { texte:"Que je deviens perfectionniste et procédural",p3:"TR", p1:"PE" },
+          { texte:"Que je deviens plus rigide et moralisateur",   p3:"PE", p1:"TR" },
+          { texte:"Que je m'oublie et cherche à plaire",          p3:"EM", p1:"RE" },
+          { texte:"Que je deviens absent(e) et silencieux",       p3:"RV", p1:"PE" },
+          { texte:"Que je me plains et critique tout",            p3:"RE", p1:"EM" },
+          { texte:"Que je m'impatiente et bouscule",              p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:40, texte:"Mon premier réflexe sous stress léger :",
+        choix:[
+          { texte:"Je sur-planifie et sur-contrôle",              p3:"TR", p1:"PE" },
+          { texte:"Je pointe du doigt les incohérences des autres",p3:"PE",p1:"TR"},
+          { texte:"Je cherche à me faire accepter et aimer",      p3:"EM", p1:"RE" },
+          { texte:"Je m'isole pour ne pas être dérangé(e)",       p3:"RV", p1:"PE" },
+          { texte:"Je me plains et blâme la situation",           p3:"RE", p1:"EM" },
+          { texte:"Je prends le contrôle unilatéralement",        p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:41, texte:"Sous tension modérée, je perds en efficacité parce que :",
+        choix:[
+          { texte:"Je me perds dans les détails et procédures",   p3:"TR", p1:"PE" },
+          { texte:"Je passe trop de temps à défendre mes idées",  p3:"PE", p1:"TR" },
+          { texte:"Je fais passer les autres avant moi-même",     p3:"EM", p1:"RE" },
+          { texte:"Je n'arrive plus à sortir de ma bulle",        p3:"RV", p1:"PE" },
+          { texte:"Je me concentre sur le problème plutôt que la solution",p3:"RE",p1:"EM"},
+          { texte:"Je fonce sans suffisamment écouter",           p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:42, texte:"Ce qui m'aide à sortir d'un stress modéré :",
+        choix:[
+          { texte:"Retrouver de l'ordre et de la structure",      p3:"TR", p1:"PE" },
+          { texte:"Retrouver des personnes qui partagent mes valeurs",p3:"PE",p1:"TR"},
+          { texte:"Recevoir de la chaleur et de la reconnaissance",p3:"EM",p1:"RE"},
+          { texte:"Retrouver de la solitude et du silence",       p3:"RV", p1:"PE" },
+          { texte:"Vivre un moment de fun et de légèreté",        p3:"RE", p1:"EM" },
+          { texte:"Retrouver de l'action et des résultats",       p3:"PR", p1:"RE" },
+        ]
+      },
+    ]
+  },
+  {
+    id:"B8", nom:"Stress intense",
+    questions:[
+      { id:43, texte:"Lorsque je suis vraiment en difficulté :",
+        choix:[
+          { texte:"Je deviens obsessionnel(le) sur les détails",  p3:"TR", p1:"PE" },
+          { texte:"Je deviens intransigeant(e) sur mes valeurs",  p3:"PE", p1:"TR" },
+          { texte:"Je m'effondre émotionnellement, je pleure",    p3:"EM", p1:"RE" },
+          { texte:"Je disparais, je ne réponds plus à rien",      p3:"RV", p1:"PE" },
+          { texte:"Je rejette la faute sur les autres",           p3:"RE", p1:"EM" },
+          { texte:"Je manipule ou prends des risques excessifs",  p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:44, texte:"Les autres remarquent alors chez moi :",
+        choix:[
+          { texte:"Un perfectionnisme paralysant",                p3:"TR", p1:"PE" },
+          { texte:"Une rigidité idéologique et morale",           p3:"PE", p1:"TR" },
+          { texte:"Une hypersensibilité et des larmes",           p3:"EM", p1:"RE" },
+          { texte:"Une absence totale et une passivité extrême",  p3:"RV", p1:"PE" },
+          { texte:"Une négativité et un blaming intensif",        p3:"RE", p1:"EM" },
+          { texte:"Une impulsivité et des comportements risqués", p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:45, texte:"Mon dialogue intérieur sous stress intense :",
+        choix:[
+          { texte:"'Je dois tout refaire, ce n'est pas assez bien'",p3:"TR",p1:"PE"},
+          { texte:"'Ils n'ont aucun principe, c'est inacceptable'",p3:"PE",p1:"TR"},
+          { texte:"'Je suis nul(le), personne ne m'aime vraiment'",p3:"EM",p1:"RE"},
+          { texte:"'Je veux disparaître, qu'on me laisse tranquille'",p3:"RV",p1:"PE"},
+          { texte:"'C'est la faute des autres, c'est toujours pareil'",p3:"RE",p1:"EM"},
+          { texte:"'Je vais tout faire pour que ça marche, quitte à tordre les règles'",p3:"PR",p1:"RE"},
+        ]
+      },
+      { id:46, texte:"Ce que je perds en premier sous stress intense :",
+        choix:[
+          { texte:"La capacité à avancer — je tourne en rond",    p3:"TR", p1:"PE" },
+          { texte:"L'ouverture d'esprit — je ferme le débat",     p3:"PE", p1:"TR" },
+          { texte:"La confiance en moi",                          p3:"EM", p1:"RE" },
+          { texte:"Le contact avec le monde extérieur",           p3:"RV", p1:"PE" },
+          { texte:"L'envie d'agir — je m'enlise dans le négatif", p3:"RE", p1:"EM" },
+          { texte:"L'empathie — je passe en mode survie",         p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:47, texte:"Le besoin non satisfait qui génère ce stress :",
+        choix:[
+          { texte:"On ne reconnaît pas mes compétences",          p3:"TR", p1:"PE" },
+          { texte:"On ne respecte pas mes convictions",           p3:"PE", p1:"TR" },
+          { texte:"Je ne me sens pas aimé(e) ni apprécié(e)",     p3:"EM", p1:"RE" },
+          { texte:"Je n'ai pas assez d'espace et de solitude",    p3:"RV", p1:"PE" },
+          { texte:"Je ne peux pas jouer, créer, ni m'amuser",     p3:"RE", p1:"PR" },
+          { texte:"Je n'ai pas de défi ni de liberté d'action",   p3:"PR", p1:"RE" },
+        ]
+      },
+      { id:48, texte:"Pour sortir d'un stress intense, ce dont j'ai vraiment besoin :",
+        choix:[
+          { texte:"Reprendre le contrôle de mon organisation",    p3:"TR", p1:"PE" },
+          { texte:"Retrouver une cohérence entre mes valeurs et mes actes",p3:"PE",p1:"TR"},
+          { texte:"Recevoir de l'amour et de la reconnaissance inconditionnels",p3:"EM",p1:"RE"},
+          { texte:"Retrouver un espace de silence et de recueillement",p3:"RV",p1:"PE"},
+          { texte:"Retrouver de la légèreté et du fun",           p3:"RE", p1:"EM" },
+          { texte:"Retrouver un enjeu et une victoire à portée de main",p3:"PR",p1:"RE"},
+        ]
+      },
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════════════
+//  BLOCS POUR LE CALCUL DE PHASE
+//  Phase = Motivations (B5) + Besoins (B6) + Stress (B7+B8)
+// ═══════════════════════════════════════════════════════════
+const PHASE_BLOCS = ["B5","B6","B7","B8"];
+const BASE_BLOCS  = ["B1","B2","B3","B4"];
+
+// ═══════════════════════════════════════════════════════════
+//  ÉTAT
+// ═══════════════════════════════════════════════════════════
+let ALL_Q = [];   // toutes les questions aplaties, choix shufflés
+let state  = { cur:0, rep:{}, nom:"" };
+
+// ═══════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════
+function shuffle(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b; }
+
+function buildQuestions(){
+  ALL_Q = [];
+  BLOCS.forEach(b => {
+    b.questions.forEach(q => {
+      ALL_Q.push({ ...q, blocId:b.id, blocNom:b.nom, choix:shuffle(q.choix) });
+    });
+  });
+}
+
+function initChips(){
+  document.getElementById("chips").innerHTML =
+    Object.entries(PROFILS).map(([k,v])=>
+      `<span class="chip" style="color:${v.c};border-color:${v.c};background:${v.l}">${v.nom}</span>`
+    ).join("");
+}
+
+// ═══════════════════════════════════════════════════════════
+//  QUIZ
+// ═══════════════════════════════════════════════════════════
+function startQuiz(){
+  state.nom = document.getElementById("input-nom").value.trim() || "Anonyme";
+  state.cur=0; state.rep={};
+  buildQuestions();
+  show("screen-quiz");
+  renderQ();
+}
+
+function getBlocLabel(q){
+  // Affiche le titre du bloc quand on change de bloc
+  if(state.cur===0) return q.blocNom;
+  const prev = ALL_Q[state.cur-1];
+  return prev && prev.blocId !== q.blocId ? q.blocNom : null;
+}
+
+function renderQ(){
+  const q   = ALL_Q[state.cur];
+  const sel = state.rep[q.id] || [];
+  const pct = Math.round(state.cur/ALL_Q.length*100);
+
+  document.getElementById("prog-label").textContent=`Question ${state.cur+1} / ${ALL_Q.length}`;
+  document.getElementById("prog-pct").textContent=`${pct} %`;
+  document.getElementById("prog-fill").style.width=`${pct}%`;
+  document.getElementById("q-eyebrow").textContent=`Bloc ${q.blocNom} · Q${q.id}`;
+  document.getElementById("q-text").textContent=q.texte;
+  document.getElementById("btn-prev").style.visibility=state.cur===0?"hidden":"visible";
+
+  // Affiche le titre de bloc si changement
+  const lbl = getBlocLabel(q);
+  document.getElementById("bloc-label-wrap").innerHTML =
+    lbl ? `<div class="bloc-label">${lbl}</div>` : "";
+
+  document.getElementById("q-choices").innerHTML = q.choix.map(c=>{
+    const on = sel.some(s=>s.p3===c.p3);
+    return `<div class="choice ${on?'selected':''}" onclick="toggleQ(${JSON.stringify(c).replace(/"/g,'&quot;')})">
+      <div class="choice-box">${on?'✓':''}</div>
+      <div class="choice-text">${c.texte}</div>
+    </div>`;
+  }).join("");
+
+  const isLast = state.cur===ALL_Q.length-1;
+  const btn = document.getElementById("btn-next");
+  btn.disabled = sel.length===0;
+  btn.textContent = isLast ? "Voir mes résultats →" : "Suivant →";
+
+  const card = document.getElementById("q-card");
+  card.style.animation="none"; card.offsetHeight;
+  card.style.animation="fadeUp .3s ease both";
+}
+
+function toggleQ(c){
+  const id = ALL_Q[state.cur].id;
+  if(!state.rep[id]) state.rep[id]=[];
+  const arr = state.rep[id];
+  const i   = arr.findIndex(x=>x.p3===c.p3);
+  if(i>=0) arr.splice(i,1); else arr.push(c);
+  renderQ();
+}
+
+function nextQ(){ if(state.cur<ALL_Q.length-1){state.cur++;renderQ();}else showResults(); }
+function prevQ(){ if(state.cur>0){state.cur--;renderQ();} }
+function confirmReset(){ if(confirm("Recommencer le questionnaire ?")) resetQuiz(); }
+
+// ═══════════════════════════════════════════════════════════
+//  ANALYSE
+// ═══════════════════════════════════════════════════════════
+function analyser(){
+  // Scores globaux
+  const global={}, phaseRaw={}, baseRaw={};
+  Object.keys(PROFILS).forEach(p=>{ global[p]=0; phaseRaw[p]=0; baseRaw[p]=0; });
+
+  ALL_Q.forEach(q=>{
+    const inPhase = PHASE_BLOCS.includes(q.blocId);
+    const inBase  = BASE_BLOCS.includes(q.blocId);
+    (state.rep[q.id]||[]).forEach(c=>{
+      global[c.p3]  = (global[c.p3]||0) + 3;
+      global[c.p1]  = (global[c.p1]||0) + 1;
+      if(inPhase){ phaseRaw[c.p3]=(phaseRaw[c.p3]||0)+3; phaseRaw[c.p1]=(phaseRaw[c.p1]||0)+1; }
+      if(inBase) { baseRaw[c.p3] =(baseRaw[c.p3] ||0)+3; baseRaw[c.p1] =(baseRaw[c.p1] ||0)+1; }
+    });
+  });
+
+  // Normaliser global → base=100
+  const gMax = Math.max(...Object.values(global),1);
+  const immeuble={};
+  Object.keys(global).forEach(p=> immeuble[p]=+(global[p]/gMax*100).toFixed(1));
+
+  // Classement global (immeuble)
+  const rank = Object.entries(immeuble).sort((a,b)=>b[1]-a[1]);
+
+  // Phase : normaliser sur le sous-ensemble B5+B6+B7+B8
+  const phMax = Math.max(...Object.values(phaseRaw),1);
+  const phasePct={};
+  Object.keys(phaseRaw).forEach(p=> phasePct[p]=+(phaseRaw[p]/phMax*100).toFixed(1));
+  const phaseRank = Object.entries(phasePct).sort((a,b)=>b[1]-a[1]);
+  const phase = phaseRank[0][0];
+
+  // Scores par bloc
+  const blocScores={};
+  BLOCS.forEach(b=>{
+    const bs={}; Object.keys(PROFILS).forEach(p=>bs[p]=0);
+    b.questions.forEach(q=>{
+      (state.rep[q.id]||[]).forEach(c=>{ bs[c.p3]=(bs[c.p3]||0)+3; bs[c.p1]=(bs[c.p1]||0)+1; });
+    });
+    const bMax=Math.max(...Object.values(bs),1);
+    const bPct={}; Object.keys(bs).forEach(p=>bPct[p]=+(bs[p]/bMax*100).toFixed(1));
+    blocScores[b.id]={ nom:b.nom, raw:bs, pct:bPct, top:Object.entries(bPct).sort((a,b)=>b[1]-a[1])[0][0] };
+  });
+
+  return { global, immeuble, rank, dominant:rank[0][0], phase, phasePct, phaseRank, blocScores };
+}
+
+// ═══════════════════════════════════════════════════════════
+//  RÉSULTATS
+// ═══════════════════════════════════════════════════════════
+function showResults(){
+  document.getElementById("prog-fill").style.width="100%";
+  document.getElementById("prog-pct").textContent="100 %";
+
+  const r = analyser();
+  const dom = PROFILS[r.dominant];
+  const ph  = PROFILS[r.phase];
+  const sameDP = r.dominant===r.phase;
+
+  // Badges
+  document.getElementById("res-nom").textContent = state.nom;
+  document.getElementById("res-badges").innerHTML =
+    `<div class="dominant-badge" style="color:${dom.c};border-color:${dom.c};background:${dom.l}">🏛 Base · ${dom.nom}</div>
+     ${!sameDP?`<br><div class="phase-badge" style="color:${ph.c};border-color:${ph.c};background:${ph.l}">⚡ Phase · ${ph.nom}</div>`:'<br><div class="phase-badge" style="color:var(--muted);border-color:var(--rule)">Base = Phase</div>'}`;
+
+  // Immeuble — affiché du bas (base) vers le haut (6e étage)
+  // On inverse : rank[0] = BASE en bas = affiché en dernier visuellement
+  // On présente du plus fort (en bas) au plus faible (en haut)
+  const immHTML = [...r.rank].reverse().map(([p,v], i)=>{
+    const pr = PROFILS[p];
+    const isBase  = p===r.dominant && i===r.rank.length-1;
+    const isPhase = p===r.phase;
+    const etageNum = r.rank.length - i; // 6 = haut, 1 = base
+    const label = isBase ? 'is-base' : (isPhase ? 'is-phase' : '');
+    return `<div class="etage ${label}" style="background:${pr.l};border-color:${pr.c}22;animation-delay:${(r.rank.length-1-i)*60}ms">
+      <div class="etage-rank">${etageNum}</div>
+      <div class="etage-name" style="color:${pr.c}">${pr.nom}</div>
+      <div class="etage-bar-wrap"><div class="etage-bar" id="bar-${p}" style="background:${pr.c}"></div></div>
+      <div class="etage-score" style="color:${pr.c}">${v} %</div>
+    </div>`;
+  }).join("");
+  document.getElementById("immeuble").innerHTML = immHTML;
+
+  requestAnimationFrame(()=>{
+    r.rank.forEach(([p],i)=>{
+      setTimeout(()=>{ const el=document.getElementById(`bar-${p}`); if(el) el.style.width=r.immeuble[p]+"%"; }, 100+i*60);
+    });
+  });
+
+  // Phase — détail
+  const phGrid = document.getElementById("phase-grid");
+  phGrid.innerHTML = [
+    { label:"Motivations + Besoins", src:["B5","B6"] },
+    { label:"Stress modéré",         src:["B7"]       },
+    { label:"Stress intense",        src:["B8"]       },
+  ].map(seg=>{
+    // Recalcul local pour ce segment
+    const ss={}; Object.keys(PROFILS).forEach(p=>ss[p]=0);
+    ALL_Q.filter(q=>seg.src.includes(q.blocId)).forEach(q=>{
+      (state.rep[q.id]||[]).forEach(c=>{ ss[c.p3]=(ss[c.p3]||0)+3; ss[c.p1]=(ss[c.p1]||0)+1; });
+    });
+    const top = Object.entries(ss).sort((a,b)=>b[1]-a[1])[0];
+    const pr  = PROFILS[top[0]];
+    return `<div class="phase-mini" style="border-color:${pr.c}44;background:${pr.l}">
+      <div class="phase-mini-label">${seg.label}</div>
+      <div class="phase-mini-val" style="color:${pr.c}">${pr.nom}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("phase-expl").textContent =
+    sameDP
+      ? `Votre base et votre phase coïncident (${dom.nom}) : vos besoins actuels sont en parfaite continuité avec votre personnalité de fond. Vous êtes dans une période de stabilité et d'expression pleine de votre type dominant.`
+      : `Votre base est ${dom.nom} (structure profonde, fixée dès l'enfance) mais votre phase active est ${ph.nom} (besoins prioritaires aujourd'hui). Cela signifie que vous puisez vos ressources fondamentales dans votre base, mais que c'est le profil ${ph.nom} qui motive et structure votre énergie en ce moment.`;
+
+  // Cartes dominant + phase
+  const cards = sameDP ? [r.dominant] : [r.dominant, r.phase];
+  document.getElementById("profil-duo").innerHTML = cards.map((p,i)=>{
+    const d=DESCRIPTIONS[p]; const pr=PROFILS[p];
+    const lbl = i===0 ? (sameDP?'🏛 Base = Phase':'🏛 Base (profil dominant)') : '⚡ Phase (profil actif)';
+    return `<div class="profil-card" style="border-top-color:${pr.c}">
+      <div class="profil-card-rank">${lbl}</div>
+      <div class="profil-card-name" style="color:${pr.c}">${d.titre}</div>
+      <div class="pinfo"><div class="pinfo-label">Forces</div><div class="pinfo-val">${d.force}</div></div>
+      <div class="pinfo"><div class="pinfo-label">Besoin psychologique</div><div class="pinfo-val">${d.besoin}</div></div>
+      <div class="pinfo"><div class="pinfo-label">Sous stress</div><div class="pinfo-val">${d.stress}</div></div>
+      <div class="pinfo"><div class="pinfo-label">Canal de communication</div><div class="pinfo-val">${d.canal}</div></div>
+      <div class="pinfo"><div class="pinfo-label">Pour bien communiquer</div><div class="pinfo-val">${d.conseil}</div></div>
+    </div>`;
+  }).join("");
+
+  // Scores par bloc
+  document.getElementById("bloc-scores").innerHTML = BLOCS.map(b=>{
+    const bs = r.blocScores[b.id];
+    const pr = PROFILS[bs.top];
+    const topPct = bs.pct[bs.top];
+    return `<div class="bloc-score-row">
+      <div class="bsr-top">
+        <span class="bsr-name">${b.nom}</span>
+        <span class="bsr-pct" style="color:${pr.c}">${pr.nom} · ${topPct}%</span>
+      </div>
+      <div style="height:3px;background:var(--rule);border-radius:2px;overflow:hidden">
+        <div style="height:100%;width:${topPct}%;background:${pr.c};border-radius:2px;transition:width 1s ease"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  show("screen-results");
+  // Anime bloc bars
+  setTimeout(()=>{
+    document.querySelectorAll("#bloc-scores .bloc-score-row div div").forEach(el=>{
+      el.style.transition="width 1s ease";
+    });
+  },200);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  EXPORT & UTILS
+// ═══════════════════════════════════════════════════════════
+function exportJSON(){
+  const r = analyser();
+  const data = {
+    nom:state.nom, date:new Date().toISOString(),
+    base:r.dominant, phase:r.phase,
+    immeuble:r.rank.map(([p,v])=>({ profil:PROFILS[p].nom, code:p, pct:v })),
+    scores_globaux:r.global,
+    scores_par_bloc:Object.fromEntries(Object.entries(r.blocScores).map(([k,v])=>[k,{nom:v.nom,profil_top:PROFILS[v.top].nom,scores:v.raw}])),
+  };
+  const a = Object.assign(document.createElement("a"),{
+    href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),
+    download:`pcm_${state.nom.replace(/\s+/,"_")}_${new Date().toISOString().slice(0,10)}.json`
+  }); a.click();
+}
+
+function show(id){
+  ["screen-start","screen-quiz","screen-results"].forEach(s=>
+    document.getElementById(s).classList.toggle("hidden",s!==id));
+}
+
+function resetQuiz(){
+  state={cur:0,rep:{},nom:""};
+  document.getElementById("input-nom").value="";
+  show("screen-start");
+}
+
+initChips();
+</script>
+</body>
+</html>
